@@ -92,10 +92,10 @@ function buildAllowedOrigins(): Set<string> {
     .map((h) => `https://${h}`);
 
   // Known Melio production frontends (exact hosts only). The client on any
-  // *.vercel.app host calls the API on melio-restaurant-management-system.vercel.app.
+  // *.vercel.app host calls the API on melio-rms-api.vercel.app.
   const knownFrontends = [
-    'https://melio-restaurant-management-system.vercel.app',
-    'https://melio-restaurant-management-system-nine.vercel.app',
+    'https://melio-rms.vercel.app',
+    'https://melio-rms-api.vercel.app',
   ];
 
   return new Set([...configured, ...vercelHosts, ...knownFrontends]);

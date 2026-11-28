@@ -65,7 +65,7 @@ async function run() {
   await test('ignores "*" in ALLOWED_ORIGINS', async () => assert.strictEqual(await corsOrigin('https://evil.com'), false));
   await test('allows configured origins', async () => assert.strictEqual(await corsOrigin('https://shop.example.com'), 'https://shop.example.com'));
   await test('allows the known Melio frontend', async () =>
-    assert.notStrictEqual(await corsOrigin('https://melio-restaurant-management-system-nine.vercel.app'), false));
+    assert.notStrictEqual(await corsOrigin('https://melio-rms.vercel.app'), false));
   await test('allows same-origin requests', async () => assert.notStrictEqual(await corsOrigin('https://app.example.ke', 'app.example.ke'), false));
   await test('rejects localhost in production', async () => assert.strictEqual(await corsOrigin('http://localhost:5173'), false));
 

@@ -16,7 +16,7 @@ export { invalidateCache };
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || (
     typeof window !== 'undefined' && window.location.hostname.includes('vercel.app')
-      ? 'https://melio-restaurant-management-system.vercel.app/api'
+      ? 'https://melio-rms-api.vercel.app/api'
       : '/api'
   ),
   timeout: 30000,
