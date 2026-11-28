@@ -120,7 +120,7 @@ export default function CustomerAuthModal({
 
 
   return (
-    <DialogOverlay onClose={onClose} label="Sign in" className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto animate-in fade-in duration-200">
+    <DialogOverlay onClose={onClose} label="Sign in" className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 overflow-y-auto animate-in fade-in duration-200">
       <div className="relative w-full max-w-md rounded-3xl bg-zinc-950 border border-orange-500/20 text-white shadow-2xl p-6 sm:p-8">
         <button
           onClick={onClose}
@@ -140,7 +140,7 @@ export default function CustomerAuthModal({
             }}
             className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold transition ${
               authType === 'CUSTOMER'
-                ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/30'
+                ? 'bg-orange-500 text-white'
                 : 'text-gray-400 hover:text-white'
             }`}
           >
@@ -154,7 +154,7 @@ export default function CustomerAuthModal({
             }}
             className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold transition ${
               authType === 'STAFF'
-                ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/30'
+                ? 'bg-orange-500 text-white'
                 : 'text-gray-400 hover:text-white'
             }`}
           >
@@ -296,7 +296,7 @@ export default function CustomerAuthModal({
           <button
             type="submit"
             disabled={loading}
-            className="mt-5 w-full flex items-center justify-center gap-2 rounded-xl bg-orange-500 py-3.5 text-sm font-bold text-white hover:bg-orange-600 transition shadow-xl shadow-orange-500/25 disabled:opacity-50"
+            className="mt-5 w-full flex items-center justify-center gap-2 rounded-xl bg-orange-500 py-3.5 text-sm font-bold text-white hover:bg-orange-600 transition disabled:opacity-50"
           >
             {loading ? (
               <div className="flex items-center gap-2">

@@ -261,7 +261,7 @@ export default function DeliveryLocationPicker({
             placeholder="Search neighborhood, street, or landmark..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-xl bg-zinc-900/90 dark:bg-black/40 backdrop-blur-md border border-white/10 px-3.5 py-2 pl-9 text-xs sm:text-sm text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none transition-all"
+            className="w-full rounded-xl bg-zinc-900/90 dark:bg-black/40 border border-white/10 px-3.5 py-2 pl-9 text-xs sm:text-sm text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none transition-all"
           />
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <button
@@ -277,7 +277,7 @@ export default function DeliveryLocationPicker({
           type="button"
           onClick={handleLocateMe}
           disabled={isLocating}
-          className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-orange-500/20 to-amber-500/20 border border-orange-500/40 text-orange-400 hover:bg-orange-500/30 text-xs font-semibold backdrop-blur-md transition disabled:opacity-50 shrink-0"
+          className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-orange-500/20 border border-orange-500/40 text-orange-400 hover:bg-orange-500/30 text-xs font-semibold transition disabled:opacity-50 shrink-0"
         >
           <Navigation size={13} className={isLocating ? 'animate-spin' : ''} />
           <span>{isLocating ? 'Locating...' : 'Use My GPS'}</span>
@@ -285,7 +285,7 @@ export default function DeliveryLocationPicker({
       </div>
 
       {/* Map Container with Liquid Glass Frame */}
-      <div className="relative rounded-2xl overflow-hidden border border-white/15 dark:border-white/10 shadow-2xl bg-zinc-950/80 backdrop-blur-xl">
+      <div className="relative rounded-2xl overflow-hidden border border-white/15 dark:border-white/10 shadow-2xl bg-zinc-950/80">
         <div
           ref={mapContainerRef}
           className="w-full h-52 sm:h-64 z-0"
@@ -294,7 +294,7 @@ export default function DeliveryLocationPicker({
 
         {/* Live Pin Instruction Badge */}
         <div className="absolute top-2.5 left-2.5 z-[400] pointer-events-none">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-[11px] font-medium text-white shadow-lg">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 border border-white/15 text-[11px] font-medium text-white shadow-lg">
             <span className="h-1.5 w-1.5 rounded-full bg-orange-500 animate-ping" />
             <span>Tap map or drag pin to position</span>
           </div>
@@ -303,7 +303,7 @@ export default function DeliveryLocationPicker({
         {/* Geocoding indicator */}
         {isGeocoding && (
           <div className="absolute bottom-2.5 left-2.5 z-[400]">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/90 backdrop-blur-md text-[11px] font-semibold text-white shadow-lg">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/90 text-[11px] font-semibold text-white shadow-lg">
               <RefreshCw size={11} className="animate-spin" />
               <span>Updating address...</span>
             </div>
@@ -337,7 +337,7 @@ export default function DeliveryLocationPicker({
               : raw;
             onChange(updated, coords);
           }}
-          className="w-full rounded-xl bg-zinc-900/90 dark:bg-black/40 backdrop-blur-md border border-white/10 px-3.5 py-2 text-base sm:text-sm text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none transition-all"
+          className="w-full rounded-xl bg-zinc-900/90 dark:bg-black/40 border border-white/10 px-3.5 py-2 text-base sm:text-sm text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none transition-all"
         />
         <p className="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
           <Check size={12} className="text-emerald-400 shrink-0" />

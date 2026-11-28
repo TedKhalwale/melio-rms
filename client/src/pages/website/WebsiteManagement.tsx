@@ -531,7 +531,7 @@ export default function WebsiteManagement() {
                     (e.target as HTMLElement).style.display = 'none';
                   }}
                 />
-                <span className="absolute top-2 right-2 rounded-full bg-black/60 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
+                <span className="absolute top-2 right-2 rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
                   {filters.find((f: any) => f.id === g.category)?.label || g.category}
                 </span>
               </div>

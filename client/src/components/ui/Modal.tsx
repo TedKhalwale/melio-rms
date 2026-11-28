@@ -21,7 +21,7 @@ export default function Modal({ title, onClose, children, className }: ModalProp
   const ref = useDialogA11y<HTMLDivElement>(onClose);
 
   return (
-    <div className="fixed inset-0 bg-black/45 dark:bg-black/65 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 bg-black/45 dark:bg-black/65 flex items-center justify-center z-50 p-4 animate-in fade-in duration-200">
       <div
         ref={ref}
         role="dialog"

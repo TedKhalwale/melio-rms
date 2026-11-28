@@ -63,7 +63,7 @@ export default function MenuPreview() {
 
   return (
     <div className="min-h-screen bg-[#faf9f7] dark:bg-[#0d0d11] text-gray-900 dark:text-gray-100 transition-colors">
-      <header className="sticky top-0 z-30 border-b border-orange-500/10 bg-white/80 dark:bg-[#121218]/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-orange-500/10 bg-white/80 dark:bg-[#121218]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link
@@ -151,7 +151,7 @@ export default function MenuPreview() {
 
       {/* Item Detail Modal */}
       {selectedItem && (
-        <DialogOverlay onClose={() => setSelectedItem(null)} label="Menu item details" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <DialogOverlay onClose={() => setSelectedItem(null)} label="Menu item details" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
           <div className="glass-raised w-full max-w-lg rounded-3xl p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-gray-900 dark:text-white">{selectedItem.name}</h2>

@@ -92,39 +92,18 @@ export function GlassIcon({
 
   return (
     <motion.div
-      whileHover={{ y: -4, scale: 1.03 }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+      whileTap={onClick ? { scale: 0.97 } : undefined}
       onClick={onClick}
       className={`group relative flex flex-col items-center ${onClick ? 'cursor-pointer' : ''} ${className}`}
     >
-      {/* Dynamic Ambient Back-Glow */}
-      <div
-        className={`absolute -inset-1.5 rounded-3xl bg-gradient-to-br ${scheme.glow} opacity-60 blur-lg transition duration-500 group-hover:opacity-100 group-hover:blur-xl`}
-      />
-
-      {/* Glass Prism Body */}
-      <div
-        className={`relative flex items-center justify-center border bg-gradient-to-b ${scheme.bg} ${scheme.border} ${sizeClasses[size]} shadow-xl backdrop-blur-xl transition-all duration-300`}
-        style={{
-          boxShadow: 'inset 0 1px 1px 0 rgba(255, 255, 255, 0.2), 0 8px 32px 0 rgba(0, 0, 0, 0.4)',
-        }}
-      >
-        {/* Top Glare Highlight Reflection */}
-        <div className="absolute inset-x-0 top-0 h-[40%] rounded-t-2xl bg-gradient-to-b from-white/25 to-transparent pointer-events-none" />
-
-        {/* Icon with Subtle Inner Glow */}
-        <div className={`relative z-10 transition duration-300 ${scheme.iconColor}`}>
-          {icon}
-        </div>
-
-        {/* Diagonal Light Streak */}
-        <div className="absolute -inset-full top-0 block transform -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+      {/* Flat tile: simple premium, no glow or glass. */}
+      <div className={`relative flex items-center justify-center border border-white/10 bg-white/[0.06] ${sizeClasses[size]} transition-colors duration-300`}>
+        <div className={`relative ${scheme.iconColor}`}>{icon}</div>
       </div>
 
       {/* Label and Sublabel (if provided) */}
       {label && (
-        <span className="mt-2.5 text-center font-serif text-sm font-semibold text-white tracking-wide group-hover:text-orange-200 transition">
+        <span className="mt-2.5 text-center font-serif text-sm font-semibold text-white">
           {label}
         </span>
       )}

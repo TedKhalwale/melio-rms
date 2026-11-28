@@ -3,7 +3,6 @@ import { useState } from 'react';
 import {
   LayoutDashboard,
   CreditCard,
-  UtensilsCrossed,
   BookOpen,
   Package,
   Users,
@@ -16,6 +15,7 @@ import {
 import { useAuth } from '../../contexts/AuthContext';
 import { showInNavigation } from '../../lib/access';
 import ApprovalPinModal from '../common/ApprovalPinModal';
+import BrandLogo from '../common/BrandLogo';
 
 interface NavChild {
   title: string;
@@ -95,7 +95,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       const isOpen = openGroups[item.title] ?? (item.children?.some((child) => location.pathname === child.href) || false);
       return (
         <div key={item.title} className="mb-1">
-          <button type="button" onClick={() => setOpenGroups((current) => ({ ...current, [item.title]: !isOpen }))} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-400 transition hover:bg-orange-500/10 hover:text-orange-600 dark:hover:bg-white/5 dark:hover:text-gray-200">
+          <button type="button" onClick={() => setOpenGroups((current) => ({ ...current, [item.title]: !isOpen }))} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold text-gray-500 dark:text-gray-400 transition hover:bg-orange-500/10 hover:text-orange-600 dark:hover:bg-white/5 dark:hover:text-gray-200">
             <Icon className="w-4 h-4 text-orange-500/80" />
             <span className="flex-1 text-left">{item.title}</span><ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
           </button>
@@ -154,13 +154,9 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col">
       {/* Logo / Brand */}
-      <div className="relative flex items-center gap-3 px-5 py-4 border-b border-orange-500/10 dark:border-white/10">
-        <div className="glass-btn-primary w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0">
-          <UtensilsCrossed className="w-4 h-4 text-white" />
-        </div>
-        <div className="min-w-0">
-          <h1 className="text-sm font-bold text-gray-900 dark:text-gray-100 leading-tight whitespace-nowrap">Melio Management System</h1>
-        </div>
+      <div className="relative px-5 py-5 border-b border-gray-200/70 dark:border-white/10">
+        <BrandLogo variant="system" className="h-7" />
+        <h1 className="mt-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400">Management System</h1>
       </div>
 
       {/* Navigation */}
@@ -171,7 +167,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       {/* User footer */}
       <div className="glass-panel p-3.5 m-2 rounded-2xl">
         <div className="flex items-center gap-3 mb-2.5">
-          <div className="w-8 h-8 bg-gradient-to-br from-orange-500/20 to-amber-500/20 border border-orange-500/30 rounded-xl flex items-center justify-center flex-shrink-0">
+          <div className="w-8 h-8 bg-orange-500/20 border border-orange-500/30 rounded-xl flex items-center justify-center flex-shrink-0">
             <span className="text-xs font-bold text-orange-600 dark:text-orange-400">
               {user?.firstName?.[0]}{user?.lastName?.[0]}
             </span>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
+import BrandLogo from '../../components/common/BrandLogo';
 import { Link, useParams } from 'react-router-dom';
 import {
   Clock,
@@ -283,7 +284,7 @@ export default function OnlineOrderTracking() {
 
   if (loading) {
     return (
-      <div className="min-h-screen grid place-items-center bg-[#0d0d11] text-orange-400">
+      <div className="min-h-screen grid place-items-center bg-ink text-orange-400">
         <div className="flex flex-col items-center gap-3">
           <div className="h-10 w-10 animate-spin rounded-full border-4 border-orange-500 border-t-transparent" />
           <span className="text-xs font-serif tracking-widest uppercase text-gray-300">
@@ -296,8 +297,8 @@ export default function OnlineOrderTracking() {
 
   if (error || !data) {
     return (
-      <div className="site-glass glass-backdrop glass-backdrop-fixed relative glass-dark min-h-screen flex items-center justify-center p-6 text-white">
-        <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 max-w-md text-center shadow-2xl">
+      <div className="site-glass glass-backdrop relative glass-dark min-h-screen flex items-center justify-center p-6 text-white">
+        <div className="rounded-3xl border border-white/10 bg-white/5 p-8 max-w-md text-center shadow-2xl">
           <div className="h-14 w-14 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 flex items-center justify-center mx-auto mb-4">
             <AlertCircle size={28} />
           </div>
@@ -322,15 +323,12 @@ export default function OnlineOrderTracking() {
   const isPaid = data.paymentState === 'PAID' || data.paymentStatus === 'PAID';
 
   return (
-    <div className="site-glass glass-backdrop glass-backdrop-fixed relative glass-dark min-h-screen text-gray-100 antialiased selection:bg-orange-500 selection:text-white pb-16">
+    <div className="site-glass glass-backdrop relative glass-dark min-h-screen text-gray-100 antialiased selection:bg-orange-500 selection:text-white pb-16">
       {/* Top Navigation */}
-      <header className="glass-raised glass-dark border-x-0 border-t-0 sticky top-0 z-30">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-ink">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
           <Link to="/" className="flex items-center gap-2 text-white hover:text-orange-400 transition">
-            <div className="grid h-8 w-8 place-items-center rounded-lg bg-orange-500 text-white shadow-lg shadow-orange-500/20">
-              <UtensilsCrossed size={16} />
-            </div>
-            <span className="font-serif font-bold tracking-wide">{data.restaurant?.name || 'Melio'}</span>
+            <BrandLogo variant="site" on="dark" className="h-8" />
           </Link>
 
           <div className="flex items-center gap-3">
@@ -365,7 +363,7 @@ export default function OnlineOrderTracking() {
           </div>
         )}
         {/* Main Status Hero Card */}
-        <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
@@ -441,7 +439,7 @@ export default function OnlineOrderTracking() {
                       <div
                         className={`h-9 w-9 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
                           isCurrent
-                            ? 'bg-orange-500 text-white ring-4 ring-orange-500/30 scale-110 shadow-lg shadow-orange-500/40'
+                            ? 'bg-orange-500 text-white ring-4 ring-orange-500/30 scale-110'
                             : isDone
                             ? 'bg-emerald-500 text-white'
                             : 'bg-white/10 text-gray-400 border border-white/10'
@@ -467,7 +465,7 @@ export default function OnlineOrderTracking() {
         {/* Order Details Grid */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Order Items Col (2 Cols) */}
-          <div className="md:col-span-2 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 sm:p-8">
+          <div className="md:col-span-2 rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8">
             <h3 className="text-lg font-serif font-bold text-white mb-4 flex items-center gap-2">
               <ShoppingBag size={18} className="text-orange-400" />
               Your Gourmet Selection
@@ -505,7 +503,7 @@ export default function OnlineOrderTracking() {
 
           {/* Location / Support Info (1 Col) */}
           <div className="space-y-6">
-            <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6">
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
               <h3 className="text-sm font-bold uppercase tracking-wider text-orange-400 mb-3 flex items-center gap-2">
                 <MapPin size={16} /> Preparing Branch
               </h3>
@@ -522,14 +520,14 @@ export default function OnlineOrderTracking() {
               )}
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 text-center">
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 text-center">
               <h4 className="text-sm font-bold text-white">Need to place another order?</h4>
               <p className="text-xs text-gray-400 mt-1 mb-4">
                 Explore our full culinary menu with seasonal specials.
               </p>
               <Link
                 to="/order-online"
-                className="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-orange-500 py-2.5 text-xs font-bold text-white shadow-lg shadow-orange-500/25 hover:bg-orange-600 transition"
+                className="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-orange-500 py-2.5 text-xs font-bold text-white hover:bg-orange-600 transition"
               >
                 Start New Order <ArrowRight size={14} />
               </Link>
@@ -540,7 +538,7 @@ export default function OnlineOrderTracking() {
 
       {/* ======================= M-PESA PAYMENT MODAL ======================= */}
       {paymentModalType === 'MPESA' && (
-        <DialogOverlay onClose={() => { setPaymentModalType(null); setMpesaSuccess(false); }} label="Pay with M-Pesa" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <DialogOverlay onClose={() => { setPaymentModalType(null); setMpesaSuccess(false); }} label="Pay with M-Pesa" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
           <div className="w-full max-w-md rounded-3xl border border-emerald-500/30 bg-zinc-950 p-6 sm:p-8 text-white shadow-2xl relative animate-in fade-in zoom-in-95">
             <button aria-label="Close"
               onClick={() => {
@@ -655,7 +653,7 @@ export default function OnlineOrderTracking() {
 
       {/* ======================= CARD PAYMENT MODAL ======================= */}
       {paymentModalType === 'CARD' && paymentOptions.card && (
-        <DialogOverlay onClose={() => setPaymentModalType(null)} label="Card payment" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <DialogOverlay onClose={() => setPaymentModalType(null)} label="Card payment" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
           <div className="w-full max-w-md rounded-3xl border border-white/15 bg-zinc-950 p-6 sm:p-8 text-white shadow-2xl relative animate-in fade-in zoom-in-95">
             <button aria-label="Close"
               onClick={() => setPaymentModalType(null)}
@@ -722,7 +720,7 @@ export default function OnlineOrderTracking() {
               <button
                 type="submit"
                 disabled={cardLoading}
-                className="w-full rounded-xl bg-orange-500 hover:bg-orange-600 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-orange-500/30 transition disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full rounded-xl bg-orange-500 hover:bg-orange-600 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {cardLoading ? 'Authorizing Payment...' : `Authorize ${money(data.totalAmount)}`}
               </button>

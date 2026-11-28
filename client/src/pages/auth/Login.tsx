@@ -3,12 +3,12 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { authApi } from '../../services/api';
 import { getDefaultRoute } from '../../lib/access';
+import BrandLogo from '../../components/common/BrandLogo';
 import {
   Lock,
   Mail,
   ShieldCheck,
   ArrowRight,
-  UtensilsCrossed,
   AlertCircle,
   CheckCircle2,
   Home
@@ -46,20 +46,13 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0d0d11] text-gray-100 flex flex-col justify-between p-4 selection:bg-orange-500 selection:text-white relative overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-gradient-to-b from-orange-500/15 via-amber-500/5 to-transparent blur-3xl pointer-events-none" />
+    <div className="min-h-screen bg-ink text-gray-100 flex flex-col justify-between p-4 selection:bg-orange-500 selection:text-white relative overflow-hidden">
 
       {/* Top Header */}
       <header className="mx-auto w-full max-w-6xl flex items-center justify-between py-4">
         <Link to="/" className="flex items-center gap-3 group">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-orange-500 text-white shadow-lg shadow-orange-500/25 group-hover:scale-105 transition">
-            <UtensilsCrossed size={20} />
-          </div>
-          <div>
-            <div className="font-serif font-extrabold text-lg text-white">Melio</div>
-            <div className="text-[10px] uppercase tracking-[0.2em] text-orange-400">Management System</div>
-          </div>
+          <BrandLogo variant="system" className="h-8" />
+          <div className="border-l border-white/15 pl-3 text-xs font-semibold text-gray-400">Management System</div>
         </Link>
 
         <Link
@@ -72,7 +65,7 @@ export default function Login() {
 
       {/* Main Login Card */}
       <main className="mx-auto w-full max-w-md my-auto py-8">
-        <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl">
+        <div className="rounded-2xl border border-white/10 bg-[#1d1716] p-6 sm:p-8 shadow-lg shadow-black/30">
           <div className="text-center mb-6">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 px-3 py-1 text-xs font-semibold text-orange-400 mb-3">
               <ShieldCheck size={14} /> Authorized Personnel
@@ -131,7 +124,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 w-full flex items-center justify-center gap-2 rounded-xl bg-orange-500 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-xl shadow-orange-500/25 hover:bg-orange-600 transition disabled:opacity-50"
+              className="mt-2 w-full flex items-center justify-center gap-2 rounded-full bg-maroon hover:bg-maroon-600 py-3.5 text-sm font-bold text-white transition disabled:opacity-50"
             >
               {loading ? (
                 <div className="flex items-center gap-2">

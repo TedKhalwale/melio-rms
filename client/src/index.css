@@ -37,11 +37,11 @@
 
 @layer base {
   body {
-    @apply bg-[#faf9f7] text-slate-800 antialiased;
+    @apply bg-[#f9f8f4] text-slate-800 antialiased;
   }
 
   .dark body {
-    @apply bg-[#0d0d11] text-gray-100;
+    @apply bg-[#15100f] text-gray-100;
   }
 
   button, input, select, textarea {
@@ -68,156 +68,105 @@
   :where(input[type='checkbox']) { @apply h-4 w-4 rounded border-orange-200 text-orange-500 focus:ring-orange-300; }
 }
 
-/* ===================== Liquid glass (staff app) =====================
-   A dark restaurant photo behind clear, lightly smoked glass: frosted blur,
-   a rim that catches light top-left, a diagonal sheen and a deep soft
-   shadow; orange only for the active and primary things. POS and kitchen
-   (.solid-surfaces) skip the blur, and a panel inside a panel doesn't blur
-   twice. */
+/* ===================== Melio Bay / Melio: simple premium =====================
+   Solid surfaces only: warm cream and a warm near-black, hairline borders,
+   soft shadows, maroon for primary actions, brand orange for highlights.
+   No blur, sheen, glow or background photo (the website hero has its own
+   photo). Class names (glass-*, rms-*) are kept so every page follows the
+   theme without editing each one. Brand: maroon #680F16, orange #F59729,
+   cream #F9F8F4. */
 @layer base {
   :root {
-    --glass-base: #fbf5ef;
-    --glass-glow-1: rgba(249, 115, 22, 0.18);
-    --glass-glow-2: rgba(245, 158, 11, 0.12);
-    --glass-glow-3: rgba(234, 88, 12, 0.08);
-    --glass-vignette: transparent;
-    --glass-photo-opacity: 0;
-    /* panels */
-    --lg-tint: rgba(255, 250, 246, 0.42);
-    --lg-sheen: radial-gradient(130% 85% at 0% 0%, rgba(255, 255, 255, 0.8), transparent 55%), linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.18) 60%);
-    --lg-rim: rgba(255, 255, 255, 0.95) rgba(255, 255, 255, 0.55) rgba(234, 88, 12, 0.14) rgba(255, 255, 255, 0.85);
-    --lg-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.9), 0 20px 42px -26px rgba(124, 45, 18, 0.38);
-    --lg-filter: blur(16px) saturate(180%);
-    /* floating: sidebar, header, menus, dialogs */
-    --lg-raised-tint: rgba(255, 251, 247, 0.78);
-    --lg-raised-filter: blur(24px) saturate(180%);
-    --glass-solid: rgba(255, 253, 251, 0.98);
-    /* older names, used by controls and a few components */
+    --brand-maroon: #680f16;
+    --brand-orange: #f59729;
+    --brand-cream: #f9f8f4;
+    --ink: #15100f;
+
+    --glass-base: var(--brand-cream);
+    --lg-tint: #ffffff;
+    --lg-raised-tint: #ffffff;
+    --lg-sheen: none;
+    --lg-rim: #e9e3da;
+    --lg-shadow: 0 1px 2px rgba(21, 16, 15, 0.04), 0 10px 28px -20px rgba(21, 16, 15, 0.25);
+    --glass-solid: #ffffff;
     --glass-panel: var(--lg-tint);
     --glass-raised: var(--lg-raised-tint);
-    --glass-edge: rgba(234, 88, 12, 0.13);
-    --glass-highlight: rgba(255, 255, 255, 0.95);
-    --glass-shadow: 0 12px 36px -14px rgba(124, 45, 18, 0.22);
-    --glass-hover: rgba(249, 115, 22, 0.08);
-    --glass-well: rgba(255, 255, 255, 0.7);
+    --glass-edge: var(--lg-rim);
+    --glass-highlight: transparent;
+    --glass-shadow: var(--lg-shadow);
+    --glass-hover: rgba(104, 15, 22, 0.05);
+    --glass-well: #ffffff;
+    --btn-primary: var(--brand-maroon);
+    --btn-primary-hover: #7e1720;
   }
   .dark {
-    --glass-base: #070504;
-    --glass-glow-1: rgba(249, 115, 22, 0.1);
-    --glass-glow-2: rgba(217, 119, 6, 0.05);
-    --glass-glow-3: rgba(194, 65, 12, 0.07);
-    --glass-vignette: rgba(0, 0, 0, 0.6);
-    --glass-photo-opacity: 0.4;
-    --lg-tint: rgba(16, 12, 10, 0.4);
-    --lg-sheen: radial-gradient(130% 85% at 0% 0%, rgba(255, 255, 255, 0.1), transparent 55%), linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 60%);
-    --lg-rim: rgba(255, 255, 255, 0.22) rgba(255, 255, 255, 0.08) rgba(255, 255, 255, 0.04) rgba(255, 255, 255, 0.15);
-    --lg-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.1), 0 24px 50px -26px rgba(0, 0, 0, 0.9);
-    --lg-filter: blur(16px) saturate(160%) brightness(0.8);
-    --lg-raised-tint: rgba(14, 11, 9, 0.66);
-    --lg-raised-filter: blur(26px) saturate(160%) brightness(0.75);
-    --glass-solid: rgba(20, 16, 13, 0.97);
-    --glass-edge: rgba(255, 255, 255, 0.09);
-    --glass-highlight: rgba(255, 255, 255, 0.11);
-    --glass-shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.7);
-    --glass-hover: rgba(255, 255, 255, 0.06);
-    --glass-well: rgba(255, 255, 255, 0.05);
+    --glass-base: var(--ink);
+    --lg-tint: #1d1716;
+    --lg-raised-tint: #211a18;
+    --lg-rim: #2f2624;
+    --lg-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -20px rgba(0, 0, 0, 0.7);
+    --glass-solid: #211a18;
+    --glass-panel: var(--lg-tint);
+    --glass-raised: var(--lg-raised-tint);
+    --glass-edge: var(--lg-rim);
+    --glass-hover: rgba(255, 255, 255, 0.05);
+    --glass-well: #171211;
+    --btn-primary: #8a1a23;
+    --btn-primary-hover: #9e2430;
   }
 }
 
 @layer components {
-  /* Back to front: base colour, the restaurant photo (dark mode only, softened
-     and darkened so it stays ambience), a dark vignette and faint ember glows. */
   .glass-backdrop {
     background-color: var(--glass-base);
-    isolation: isolate;
   }
-  .glass-backdrop::before,
-  .glass-backdrop::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-  }
-  .glass-backdrop::before {
-    inset: -24px; /* hides the soft edge the blur leaves */
-    opacity: var(--glass-photo-opacity);
-    filter: blur(2px) saturate(0.9) brightness(0.8);
-    background: center / cover no-repeat;
-  }
-  .dark .glass-backdrop::before,
-  .glass-backdrop.glass-dark::before {
-    /* Photo: Oliver Guhr, Unsplash (unsplash.com/photos/EjHiN2KxTO4), Unsplash licence. */
-    background-image: url('/bg-restaurant.jpg');
-  }
-  /* On a scrolling page (the public website) the backdrop stays put. */
-  .glass-backdrop-fixed::before,
-  .glass-backdrop-fixed::after {
-    position: fixed;
-  }
-  /* Dark glass in either theme, for bars with white text over the hero photo. */
+  /* Dark surfaces in either theme (website header, footer, dark sections). */
   .glass-dark {
-    --glass-base: #070504;
-    --glass-glow-1: rgba(249, 115, 22, 0.1);
-    --glass-glow-2: rgba(217, 119, 6, 0.05);
-    --glass-glow-3: rgba(194, 65, 12, 0.07);
-    --glass-vignette: rgba(0, 0, 0, 0.6);
-    --glass-photo-opacity: 0.4;
-    --lg-tint: rgba(16, 12, 10, 0.4);
-    --lg-raised-tint: rgba(14, 11, 9, 0.66);
-    --lg-sheen: radial-gradient(130% 85% at 0% 0%, rgba(255, 255, 255, 0.1), transparent 55%), linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 60%);
-    --lg-rim: rgba(255, 255, 255, 0.22) rgba(255, 255, 255, 0.08) rgba(255, 255, 255, 0.04) rgba(255, 255, 255, 0.15);
-    --lg-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.1), 0 24px 50px -26px rgba(0, 0, 0, 0.9);
-    --lg-filter: blur(16px) saturate(160%) brightness(0.8);
-    --lg-raised-filter: blur(26px) saturate(160%) brightness(0.75);
-  }
-  .glass-backdrop::after {
-    inset: 0;
-    background-image:
-      radial-gradient(ellipse 85% 75% at 50% 45%, transparent 40%, var(--glass-vignette) 100%),
-      radial-gradient(60rem 42rem at 88% -12%, var(--glass-glow-1), transparent 62%),
-      radial-gradient(48rem 40rem at -12% 55%, var(--glass-glow-2), transparent 60%),
-      radial-gradient(52rem 34rem at 58% 118%, var(--glass-glow-3), transparent 62%);
+    --btn-primary: #8a1a23;
+    --btn-primary-hover: #9e2430;
+    --glass-well: #171211;
+    --glass-edge: #2f2624;
+    --glass-hover: rgba(255, 255, 255, 0.05);
+    --lg-tint: #1d1716;
+    --lg-raised-tint: #15100f;
+    --lg-rim: #2f2624;
+    --lg-shadow: 0 12px 28px -20px rgba(0, 0, 0, 0.7);
+    --glass-base: var(--ink);
   }
 
   .glass-panel,
   .rms-surface,
   .liquid-glass-panel {
     background-color: var(--lg-tint);
-    background-image: var(--lg-sheen);
-    border: 1px solid;
-    border-color: var(--lg-rim);
+    border: 1px solid var(--lg-rim);
     box-shadow: var(--lg-shadow);
-    -webkit-backdrop-filter: var(--lg-filter);
-    backdrop-filter: var(--lg-filter);
   }
   .glass-raised {
     background-color: var(--lg-raised-tint);
-    background-image: var(--lg-sheen);
-    border: 1px solid;
-    border-color: var(--lg-rim);
+    border: 1px solid var(--lg-rim);
     box-shadow: var(--lg-shadow);
-    -webkit-backdrop-filter: var(--lg-raised-filter);
-    backdrop-filter: var(--lg-raised-filter);
   }
-  /* The active page, selected chip: orange-tinted glass with a soft glow. */
+  /* The active page or chip: a quiet brand tint, no glow. */
   .glass-active {
-    background-color: rgba(249, 115, 22, 0.14);
-    border: 1px solid rgba(249, 115, 22, 0.42);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 22px -6px rgba(249, 115, 22, 0.55);
+    background-color: rgba(245, 151, 41, 0.12);
+    border: 1px solid rgba(245, 151, 41, 0.45);
   }
   .glass-btn-primary {
-    background-image: linear-gradient(135deg, #f97316 0%, #ea580c 55%, #c2410c 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 22px -8px rgba(249, 115, 22, 0.7);
+    background-color: var(--btn-primary);
+    background-image: none;
+    box-shadow: none;
+  }
+  .glass-btn-primary:hover {
+    background-color: var(--btn-primary-hover);
   }
 
-  /* Shared warm restaurant-system surface language. */
   .rms-page {
     @apply min-h-full px-5 py-5 md:px-7 md:py-6;
   }
 
   .rms-surface,
   .liquid-glass-panel {
-    @apply relative overflow-hidden rounded-2xl md:rounded-3xl;
+    @apply relative overflow-hidden rounded-2xl;
   }
 
   .liquid-glass-card {
@@ -234,86 +183,73 @@
   .rms-icon-btn { @apply inline-flex items-center justify-center rounded-xl border p-2 text-slate-600 shadow-sm transition hover:bg-orange-50 hover:text-orange-600 dark:text-gray-300 dark:hover:bg-white/10; background-color: var(--glass-well); border-color: var(--glass-edge); }
 }
 
-/* ---- Staff pages: existing hard-coded surfaces become liquid glass ----
-   Pages were written with charcoal panels (dark:bg-[#111116] and friends,
-   some semi-opaque like /80) and white cards. Inside the app shell
-   (.rms-glass) they all get the panel recipe above, so every page follows
-   the theme without editing each one; new code using the same classes does
-   too.
-   Weights sit just above the plain utility they replace (Tailwind emits
-   utilities after this file) and below its hover/focus variants, so state
-   utilities on the same element still win: html + .rms-glass, the rest in
-   :where(). Light tints (/40-/60) and near-solid drawers (/95) are left as
-   the author wrote them. */
+/* ---- Staff and public pages: hard-coded surfaces follow the theme ----
+   Pages were written with charcoal panels (dark:bg-[#111116] and friends)
+   and white cards. Inside .rms-glass (staff app) and .site-glass (public
+   pages) they get the solid surface above. Weights sit just above the plain
+   utility they replace (Tailwind emits utilities after this file) and below
+   its hover/focus variants, so state utilities still win. Light tints
+   (/40-/60) and near-solid drawers (/95) are left as written. */
 html.dark :is(.rms-glass, .site-glass) :where([class*="dark:bg-[#111116]"], [class*="dark:bg-[#121218]"], [class*="dark:bg-[#0e0e13]"], [class*="dark:bg-[#0d0d11]"], [class*="dark:bg-[#15151b]"], [class*="dark:bg-[#15151c]"], [class*="dark:bg-[#16161c]"], [class*="dark:bg-[#0f0f14]"], [class*="dark:bg-zinc-900"], [class*="dark:bg-zinc-950"]):where(:not([class*="]/40"], [class*="]/50"], [class*="]/60"], [class*="]/95"], input, textarea, select)),
 html :is(.rms-glass, .site-glass) :where(html:not(.dark) :is([class^="bg-white"], [class*=" bg-white"])):where([class*="dark:bg-[#111116]"], [class*="dark:bg-[#121218]"], [class*="dark:bg-[#0e0e13]"], [class*="dark:bg-[#0d0d11]"], [class*="dark:bg-[#15151b]"], [class*="dark:bg-[#15151c]"], [class*="dark:bg-[#16161c]"], [class*="dark:bg-[#0f0f14]"], [class*="dark:bg-zinc-900"], [class*="dark:bg-zinc-950"]):where(:not([class*="]/40"], [class*="]/50"], [class*="]/60"], [class*="]/95"], input, textarea, select)) {
   background-color: var(--lg-tint);
-  background-image: var(--lg-sheen);
   border-color: var(--lg-rim);
   box-shadow: var(--lg-shadow);
-  -webkit-backdrop-filter: var(--lg-filter);
-  backdrop-filter: var(--lg-filter);
 }
-/* What floats over content (menus, drawers, sticky headers): denser glass. */
+/* Menus, drawers, sticky headers: the raised surface. */
 html.dark :is(.rms-glass, .site-glass) :where([class*="dark:bg-[#111116]"], [class*="dark:bg-[#121218]"], [class*="dark:bg-[#0e0e13]"], [class*="dark:bg-[#0d0d11]"], [class*="dark:bg-[#15151b]"], [class*="dark:bg-[#15151c]"], [class*="dark:bg-[#16161c]"], [class*="dark:bg-[#0f0f14]"], [class*="dark:bg-zinc-900"], [class*="dark:bg-zinc-950"]):is([class*="fixed"], [class*="absolute"], [class*="sticky"]):where(:not([class*="]/40"], [class*="]/50"], [class*="]/60"], [class*="]/95"], input, textarea, select)),
 html :is(.rms-glass, .site-glass) :where(html:not(.dark) :is([class^="bg-white"], [class*=" bg-white"])):where([class*="dark:bg-[#111116]"], [class*="dark:bg-[#121218]"], [class*="dark:bg-[#0e0e13]"], [class*="dark:bg-[#0d0d11]"], [class*="dark:bg-[#15151b]"], [class*="dark:bg-[#15151c]"], [class*="dark:bg-[#16161c]"], [class*="dark:bg-[#0f0f14]"], [class*="dark:bg-zinc-900"], [class*="dark:bg-zinc-950"]):is([class*="fixed"], [class*="absolute"], [class*="sticky"]):where(:not([class*="]/40"], [class*="]/50"], [class*="]/60"], [class*="]/95"], input, textarea, select)) {
   background-color: var(--lg-raised-tint);
-  -webkit-backdrop-filter: var(--lg-raised-filter);
-  backdrop-filter: var(--lg-raised-filter);
 }
-/* A panel inside a panel is already over frosted glass: no second blur. */
-:is(.rms-glass, .site-glass) :is(.glass-raised, .glass-panel, .rms-surface, .liquid-glass-panel, [class*="dark:bg-[#111116]"], [class*="dark:bg-[#121218]"], [class*="dark:bg-[#0e0e13]"], [class*="dark:bg-[#0d0d11]"], [class*="dark:bg-[#15151b]"], [class*="dark:bg-[#15151c]"], [class*="dark:bg-[#16161c]"], [class*="dark:bg-[#0f0f14]"], [class*="dark:bg-zinc-900"], [class*="dark:bg-zinc-950"]) :is(.glass-panel, .rms-surface, .liquid-glass-panel, [class*="dark:bg-[#111116]"], [class*="dark:bg-[#121218]"], [class*="dark:bg-[#0e0e13]"], [class*="dark:bg-[#0d0d11]"], [class*="dark:bg-[#15151b]"], [class*="dark:bg-[#15151c]"], [class*="dark:bg-[#16161c]"], [class*="dark:bg-[#0f0f14]"], [class*="dark:bg-zinc-900"], [class*="dark:bg-zinc-950"]):not(:is([class*="fixed"], [class*="absolute"], [class*="sticky"])) {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-/* Page backgrounds step aside so the glow behind the glass shows. */
+/* Page backgrounds step aside so the page colour shows. */
 .dark .rms-glass [class*="dark:bg-[#0b0b0f]"],
 html:not(.dark) .rms-glass [class*="bg-[#faf9f7]"][class*="min-h-"] {
   background-color: transparent;
 }
-.dark .rms-glass :is([class*="dark:hover:bg-[#1a1a20]"], [class*="dark:hover:bg-[#1a1a24]"], [class*="dark:hover:bg-[#15151b]"], [class*="dark:hover:bg-[#16161c]"]):hover {
+.dark :is(.rms-glass, .site-glass) :is([class*="dark:hover:bg-[#1a1a20]"], [class*="dark:hover:bg-[#1a1a24]"], [class*="dark:hover:bg-[#15151b]"], [class*="dark:hover:bg-[#16161c]"]):hover {
   background-color: var(--glass-hover);
 }
 html.dark :is(.rms-glass, .site-glass) :where([class*="dark:border-gray-800"], [class*="dark:border-gray-700"], [class*="dark:border-gray-600"]) {
   border-color: var(--glass-edge);
 }
-/* Primary actions: glowing orange gradient, like the inspiration's "Add to Cart". */
-:is(.rms-glass, .site-glass) :is(button, a):is([class~="bg-orange-500"], [class~="bg-orange-600"], [class~="bg-brand-600"]):not(:disabled) {
-  background-image: linear-gradient(135deg, #f97316 0%, #ea580c 55%, #c2410c 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 22px -8px rgba(249, 115, 22, 0.7);
+/* Primary actions: solid brand maroon (white text reads well on it; on the
+   brand orange it would not). Any orange fill carrying white text gets the
+   same treatment, anywhere (dialogs mounted outside the app shell too). */
+:is(.rms-glass, .site-glass) :is(button, a):is([class~="bg-orange-500"], [class~="bg-orange-600"], [class~="bg-brand-600"]),
+:is([class~="bg-orange-500"], [class~="bg-orange-600"])[class~="text-white"] {
+  background-color: var(--btn-primary);
+  background-image: none;
+  box-shadow: none;
 }
-:is(.rms-glass, .site-glass) :is(button, a):is([class~="bg-orange-500"], [class~="bg-orange-600"], [class~="bg-brand-600"]):not(:disabled):hover {
-  filter: brightness(1.07);
+:is(.rms-glass, .site-glass) :is(button, a):is([class~="bg-orange-500"], [class~="bg-orange-600"], [class~="bg-brand-600"]):not(:disabled):hover,
+[class~="hover:bg-orange-500"][class~="hover:text-white"]:hover {
+  background-color: var(--btn-primary-hover);
 }
-/* Website: glass the shared components (SpotlightCard) style themselves over. */
-.site-glass :is(.glass-panel, .glass-raised) {
-  border-color: var(--lg-rim);
-  background-image: var(--lg-sheen);
-}
+/* Maroon reads too dark on the near-black: a lighter maroon in dark mode,
+   and on bars that are dark in both themes (site header, hero, login). */
+.dark .bg-maroon,
+:is(.glass-dark, [class~="bg-ink"], [class*=" bg-ink/"], [class~="bg-zinc-950"]) .bg-maroon { background-color: #8a1a23; }
+.dark .hover\:bg-maroon-600:hover { background-color: #9e2430; }
+
 .site-glass :is(input, select, textarea).glass-panel {
-  background-color: var(--lg-tint);
-}
-/* Glass inside glass: the parent already frosts what is behind; a second
-   blur would only see the parent and turn grey. */
-.site-glass :is(.glass-panel, .glass-raised) .glass-panel {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  background-color: var(--glass-well);
+  box-shadow: none;
 }
 
 /* Slim, warm scrollbars instead of the grey system bar. */
 .rms-glass * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(249, 115, 22, 0.35) transparent;
+  scrollbar-color: rgba(120, 104, 96, 0.4) transparent;
 }
 
 
 
 /* Melio dark-mode form controls: keep native dropdowns readable and consistent. */
 @layer base {
-  .dark select, .dark select option { background-color: #111116; color: #f3f4f6; }
-  .dark select option:checked { background-color: #2a211d; color: #ffffff; }
+  .dark select, .dark select option { background-color: #171211; color: #f3f4f6; }
+  .dark select option:checked { background-color: #3a1a1c; color: #ffffff; }
   .dark select option:hover { background-color: #241c18; color: #ffffff; }
-  .dark input, .dark textarea { background-color: #111116; color: #f3f4f6; }
+  .dark input, .dark textarea { background-color: #171211; color: #f3f4f6; }
 }
 
 /* Fields sit in the glass as soft wells. In the base layer and kept light,
@@ -330,7 +266,7 @@ html.dark :is(.rms-glass, .site-glass) :where([class*="dark:border-gray-800"], [
 /* Native dropdowns inherit the same warm/charcoal control language on Windows and Edge. */
 select { color-scheme: light; }
 .dark select { color-scheme: dark; }
-.dark select option { background: #111116; color: #f3f4f6; }
+.dark select option { background: #171211; color: #f3f4f6; }
 select option { background: #ffffff; color: #1f2937; }
 
 /* Respect the system "reduce motion" setting: no looping pulses, parallax
@@ -344,19 +280,10 @@ select option { background: #ffffff; color: #1f2937; }
   }
 }
 
-/* Work screens (POS, kitchen display) run all day on modest tablets: use
-   solid surfaces instead of live background blur, which is expensive to
-   repaint on every update. The marketing site keeps the glass look. */
+/* Work screens (POS, kitchen display) run all day on modest tablets: never
+   any live background blur there, which is expensive to repaint. */
 .solid-surfaces, .solid-surfaces * {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 .solid-surfaces .ambient-glow { display: none; }
-/* Without blur the photo would show sharp through the glass: denser panels on work screens. */
-.solid-surfaces { --lg-tint: rgba(255, 251, 247, 0.86); --lg-raised-tint: rgba(255, 251, 247, 0.94); }
-.dark .solid-surfaces { --lg-tint: rgba(16, 12, 10, 0.84); --lg-raised-tint: rgba(14, 11, 9, 0.92); --glass-photo-opacity: 0.14; }
-/* Without blur, floating panels need to be nearly solid to stay readable. */
-.solid-surfaces .glass-raised,
-.solid-surfaces :where([class*="dark:bg-[#111116]"], [class*="dark:bg-[#121218]"], [class*="dark:bg-[#0e0e13]"], [class*="dark:bg-[#0d0d11]"], [class*="dark:bg-[#15151b]"], [class*="dark:bg-[#15151c]"], [class*="dark:bg-[#16161c]"], [class*="dark:bg-[#0f0f14]"], [class*="dark:bg-zinc-900"], [class*="dark:bg-zinc-950"]):is([class*="fixed"], [class*="absolute"], [class*="sticky"]) {
-  background-color: var(--glass-solid) !important;
-}

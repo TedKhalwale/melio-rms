@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useState, useCallback, useRef } from 'react';
+import BrandLogo from '../../components/common/BrandLogo';
 import { newRequestId } from '../../lib/utils';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import {
@@ -36,7 +37,6 @@ import {
   Dock,
   GlassIcon,
   SpotlightCard,
-  ShinyText,
   Magnet,
   CountUp,
 } from '../../components/react-bits';
@@ -434,7 +434,7 @@ export default function OnlineOrdering() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0d0d11] text-orange-400 flex flex-col items-center justify-center gap-3">
+      <div className="min-h-screen bg-ink text-orange-400 flex flex-col items-center justify-center gap-3">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-orange-500 border-t-transparent" />
         <span className="text-sm font-serif tracking-widest uppercase text-gray-300">
           Loading Online Kitchen...
@@ -444,21 +444,13 @@ export default function OnlineOrdering() {
   }
 
   return (
-    <div className="site-glass glass-backdrop glass-backdrop-fixed relative min-h-screen w-full max-w-full overflow-x-clip text-slate-800 dark:text-gray-100 antialiased pb-28 md:pb-24 selection:bg-orange-500 selection:text-white">
+    <div className="site-glass glass-backdrop relative min-h-screen w-full max-w-full overflow-x-clip text-slate-800 dark:text-gray-100 antialiased pb-28 md:pb-24 selection:bg-orange-500 selection:text-white">
       {/* Top Header */}
-      <header ref={headerRef} className="glass-raised glass-dark sticky top-0 z-30 w-full max-w-full border-x-0 border-t-0 text-white">
+      <header ref={headerRef} className="sticky top-0 z-30 w-full max-w-full border-b border-white/10 bg-ink text-white">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-3.5 py-3 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-            <div className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl bg-orange-500 text-white shadow-lg shadow-orange-500/25 group-hover:scale-105 transition">
-              <UtensilsCrossed size={18} className="sm:size-5" />
-            </div>
+            <BrandLogo variant="site" on="dark" className="h-7 sm:h-8" />
             <div>
-              <div className="text-base sm:text-lg font-serif font-bold tracking-tight text-white flex items-center gap-2">
-                <span>{restaurant?.name || 'Melio'}</span>
-                <span className="hidden sm:inline-block text-[10px] uppercase tracking-widest text-orange-400 font-sans font-bold bg-orange-500/10 border border-orange-500/30 px-2 py-0.5 rounded-full">
-                  <ShinyText text="Menu" />
-                </span>
-              </div>
               <div className="text-[11px] sm:text-xs text-gray-400 flex items-center gap-1.5 truncate max-w-[140px] sm:max-w-none">
                 <MapPin size={10} className="text-orange-400 shrink-0" />
                 <span className="truncate">{branch?.name || 'Craft Kitchen'}</span>
@@ -471,7 +463,7 @@ export default function OnlineOrdering() {
             {restaurants.length > 1 && (
               <select
                 aria-label="Select Restaurant"
-                className="rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-white focus:border-orange-500 focus:outline-none backdrop-blur-md"
+                className="rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-white focus:border-orange-500 focus:outline-none"
                 value={restaurantId}
                 onChange={(e) => setRestaurantId(e.target.value)}
               >
@@ -485,7 +477,7 @@ export default function OnlineOrdering() {
             {restaurant && restaurant.branches.length > 1 && (
               <select
                 aria-label="Select Branch"
-                className="rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-white focus:border-orange-500 focus:outline-none backdrop-blur-md"
+                className="rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-white focus:border-orange-500 focus:outline-none"
                 value={branchId}
                 onChange={(e) => setBranchId(e.target.value)}
               >
@@ -515,7 +507,7 @@ export default function OnlineOrdering() {
                 to="/account"
                 className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-xs font-semibold text-white hover:bg-white/20 transition"
               >
-                <div className="h-5 w-5 rounded-full bg-gradient-to-tr from-orange-500 to-amber-400 flex items-center justify-center text-[10px] font-bold text-white">
+                <div className="h-5 w-5 rounded-full bg-maroon flex items-center justify-center text-[10px] font-bold text-white">
                   {customer?.name?.charAt(0).toUpperCase() || 'C'}
                 </div>
                 <span>{customer?.name?.split(' ')[0] || 'Account'}</span>
@@ -525,7 +517,7 @@ export default function OnlineOrdering() {
             {/* Cart Trigger Button */}
             <button
               onClick={() => setCheckoutOpen(true)}
-              className="relative inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-2 sm:px-4 sm:py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-orange-500/25 transition active:scale-95 hover:from-orange-600 hover:to-amber-600"
+              className="relative inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-maroon px-3 py-2 sm:px-4 sm:py-2.5 text-xs font-bold uppercase tracking-wider text-white transition active:scale-95"
             >
               <ShoppingBag size={15} />
               <span className="hidden xs:inline">Cart</span>
@@ -653,7 +645,7 @@ export default function OnlineOrdering() {
                 onClick={() => setActiveCategory('ALL')}
                 className={`whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition shrink-0 ${
                   activeCategory === 'ALL'
-                    ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/25'
+                    ? 'bg-orange-500 text-white'
                     : 'bg-black/5 text-slate-600 hover:bg-black/10 dark:bg-white/10 dark:text-gray-300 dark:hover:bg-white/20 dark:hover:text-white'
                 }`}
               >
@@ -667,7 +659,7 @@ export default function OnlineOrdering() {
                   onClick={() => setActiveCategory(category.id)}
                   className={`whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition shrink-0 ${
                     activeCategory === category.id
-                      ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/25'
+                      ? 'bg-orange-500 text-white'
                       : 'bg-black/5 text-slate-600 hover:bg-black/10 dark:bg-white/10 dark:text-gray-300 dark:hover:bg-white/20 dark:hover:text-white'
                   }`}
                 >
@@ -720,7 +712,7 @@ export default function OnlineOrdering() {
                           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                           fallbackIcon={<div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-orange-500/10 to-transparent text-5xl">🍽️</div>}
                         />
-                        <span className="hidden sm:inline absolute right-3 top-3 rounded-full bg-black/75 px-3 py-1 text-xs font-extrabold text-orange-400 backdrop-blur-md border border-orange-500/30 shadow-md">
+                        <span className="hidden sm:inline absolute right-3 top-3 rounded-full bg-black/75 px-3 py-1 text-xs font-extrabold text-orange-400 border border-orange-500/30 shadow-md">
                           {money(item.sellingPrice, currency)}
                         </span>
                       </div>
@@ -771,7 +763,7 @@ export default function OnlineOrdering() {
                           type="button"
                           onClick={() => addItem(item)}
                           aria-label={`Add ${item.name} to order`}
-                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-orange-500 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-orange-500/25 active:scale-95 hover:bg-orange-600 transition"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-orange-500 px-3.5 py-2 text-xs font-bold text-white active:scale-95 hover:bg-orange-600 transition"
                         >
                           <Plus size={14} /> {hasOptions ? (optionCount ? `Add (${optionCount} in order)` : 'Choose') : 'Add'}
                         </button>
@@ -870,7 +862,7 @@ export default function OnlineOrdering() {
                 <button
                   disabled={!cart.length}
                   onClick={() => setCheckoutOpen(true)}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-xl shadow-orange-500/25 transition hover:from-orange-600 hover:to-amber-600 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-maroon py-3.5 text-xs font-bold uppercase tracking-wider text-white transition disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   Proceed to Checkout <ArrowRight size={15} />
                 </button>
@@ -938,7 +930,7 @@ export default function OnlineOrdering() {
 
       {/* Checkout Modal & Mobile Bottom Sheet */}
       {checkoutOpen && (
-        <DialogOverlay onClose={() => setCheckoutOpen(false)} label="Order checkout" className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200">
+        <DialogOverlay onClose={() => setCheckoutOpen(false)} label="Order checkout" className="fixed inset-0 z-50 overflow-y-auto bg-black/85 flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200">
           <div className="relative w-full max-w-xl max-h-[92vh] sm:max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-zinc-950 border border-orange-500/20 p-5 sm:p-8 text-white shadow-2xl">
             <button
               onClick={() => setCheckoutOpen(false)}
@@ -1031,7 +1023,7 @@ export default function OnlineOrdering() {
                     onClick={() => setForm({ ...form, fulfillmentType: 'PICKUP' })}
                     className={`flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${
                       form.fulfillmentType === 'PICKUP'
-                        ? 'bg-orange-500 text-white border-orange-400 shadow-md shadow-orange-500/30'
+                        ? 'bg-orange-500 text-white border-orange-400'
                         : 'bg-zinc-900 text-gray-400 border-white/10 hover:text-white'
                     }`}
                   >
@@ -1042,7 +1034,7 @@ export default function OnlineOrdering() {
                     onClick={() => setForm({ ...form, fulfillmentType: 'DELIVERY' })}
                     className={`flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${
                       form.fulfillmentType === 'DELIVERY'
-                        ? 'bg-orange-500 text-white border-orange-400 shadow-md shadow-orange-500/30'
+                        ? 'bg-orange-500 text-white border-orange-400'
                         : 'bg-zinc-900 text-gray-400 border-white/10 hover:text-white'
                     }`}
                   >
@@ -1067,7 +1059,7 @@ export default function OnlineOrdering() {
                         onClick={() => setForm({ ...form, paymentMethod: pm.id })}
                         className={`flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-bold border transition active:scale-95 ${
                           form.paymentMethod === pm.id
-                            ? 'bg-orange-500 text-white border-orange-400 shadow-md shadow-orange-500/30'
+                            ? 'bg-orange-500 text-white border-orange-400'
                             : 'bg-zinc-900 text-gray-400 border-white/10 hover:text-white'
                         }`}
                       >
@@ -1143,7 +1135,7 @@ export default function OnlineOrdering() {
             <button
               type="submit"
               disabled={submitting || !cart.length || quoteLoading}
-              className="mt-4 w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-xl shadow-orange-500/25 transition active:scale-95 hover:from-orange-600 hover:to-amber-600 disabled:opacity-50"
+              className="mt-4 w-full flex items-center justify-center gap-2 rounded-xl bg-maroon py-3.5 text-xs font-bold uppercase tracking-wider text-white transition active:scale-95 disabled:opacity-50"
             >
               {submitting ? (
                 <div className="flex items-center gap-2">
@@ -1187,7 +1179,7 @@ export default function OnlineOrdering() {
 
       {/* Mobile Sticky Bottom Cart Bar */}
       {cart.length > 0 && !checkoutOpen && (
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-zinc-950/95 backdrop-blur-xl border-t border-orange-500/25 p-3 shadow-2xl safe-area-pb animate-in slide-in-from-bottom duration-200">
+        <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-zinc-950/95 border-t border-orange-500/25 p-3 shadow-2xl safe-area-pb animate-in slide-in-from-bottom duration-200">
           <div className="flex items-center justify-between gap-3 max-w-lg mx-auto">
             <div>
               <div className="text-[11px] font-semibold text-gray-400">
@@ -1200,7 +1192,7 @@ export default function OnlineOrdering() {
 
             <button
               onClick={() => setCheckoutOpen(true)}
-              className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-orange-500/30 transition active:scale-95 hover:from-orange-600 hover:to-amber-600"
+              className="flex items-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-xs font-bold text-white transition active:scale-95"
             >
               <span>View Order & Checkout</span>
               <ArrowRight size={14} />
@@ -1227,7 +1219,7 @@ function OptionPicker({ item, currency, onClose, onAdd }: { item: MenuItem; curr
   const price = item.sellingPrice + options.reduce((t, o) => t + Math.max(0, o.priceAdjustment), 0);
 
   return (
-    <DialogOverlay onClose={onClose} label={`Choose options for ${item.name}`} className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <DialogOverlay onClose={onClose} label={`Choose options for ${item.name}`} className="fixed inset-0 z-50 overflow-y-auto bg-black/85 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-zinc-950 border border-orange-500/20 p-5 sm:p-6 text-white shadow-2xl">
         <button onClick={onClose} className="absolute top-4 right-4 text-gray-400 hover:text-white p-2 rounded-xl bg-white/5 hover:bg-white/10" aria-label="Close">
           <X size={18} />
@@ -1278,7 +1270,7 @@ function OptionPicker({ item, currency, onClose, onAdd }: { item: MenuItem; curr
           type="button"
           disabled={missing.length > 0}
           onClick={() => onAdd(options)}
-          className="mt-6 w-full rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:from-orange-600 hover:to-amber-600 disabled:opacity-40 disabled:cursor-not-allowed"
+          className="mt-6 w-full rounded-xl bg-maroon py-3.5 text-sm font-bold text-white transition disabled:opacity-40 disabled:cursor-not-allowed"
         >
           {missing.length ? `Choose ${missing[0].name.toLowerCase()}` : `Add to order, ${money(price, currency)}`}
         </button>
