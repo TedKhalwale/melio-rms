@@ -107,7 +107,7 @@ execSync('npx ts-node --transpile-only prisma/seed.ts', {
 console.log('\n[Neon Setup] Syncing DATABASE_URL with Vercel project...');
 try {
   // Check if vercel cli is available
-  execSync(`vercel env add DATABASE_URL production --project melio-restaurant-management-system-server --force`, {
+  execSync(`vercel env add DATABASE_URL production --project melio-rms-api --force`, {
     input: connectionString,
     stdio: ['pipe', 'inherit', 'inherit'],
   });

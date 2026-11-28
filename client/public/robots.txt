@@ -12,4 +12,4 @@ Disallow: /customer/
 Disallow: /login
 Disallow: /setup
 
-Sitemap: https://melio-restaurant-management-system-nine.vercel.app/sitemap.xml
+Sitemap: https://melio-rms.vercel.app/sitemap.xml

@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://melio-restaurant-management-system.vercel.app/api/:path*"
+      "destination": "https://melio-rms-api.vercel.app/api/:path*"
     },
     {
       "source": "/((?!assets/|api/).*)",
