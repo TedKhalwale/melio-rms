@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { registerServiceWorker } from '../lib/pwa';
+import { registerServiceWorker, clearOfflineData } from '../lib/pwa';
 import type { User } from '../types';
 import { authApi, invalidateCache } from '../services/api';
 
@@ -12,6 +12,7 @@ function clearSessionData({ keepBranch }: { keepBranch: boolean }) {
   localStorage.removeItem('user');
   if (!keepBranch) localStorage.removeItem(ACTIVE_BRANCH_KEY);
   invalidateCache();
+  clearOfflineData();
 }
 
 interface AuthContextType {
@@ -87,6 +88,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // A different person on this terminal must not inherit the previous
     // user's cached screens or branch selection.
     invalidateCache();
+    clearOfflineData();
     if (localStorage.getItem(LAST_USER_KEY) !== newUser.id) {
       localStorage.removeItem(ACTIVE_BRANCH_KEY);
       localStorage.removeItem('rms-pos-cart');

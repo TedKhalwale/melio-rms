@@ -6,6 +6,7 @@ import { Moon, Sun, Building2, Bell, ChevronDown, Check, ExternalLink, Menu as M
 import { notificationApi, branchApi } from '../../services/api';
 import DialogOverlay from '../ui/DialogOverlay';
 import BrandLogo from '../common/BrandLogo';
+import InstallAppButton from '../common/InstallAppButton';
 
 /** All-day work screens get solid surfaces instead of live blur (see index.css). */
 const WORK_SCREENS = ['/pos', '/kitchen'];
@@ -147,11 +148,13 @@ export default function AppShell({ children }: { children?: React.ReactNode }) {
 
           <div className="flex items-center gap-1.5 sm:gap-2.5">
             {!isOnline && (
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-600 dark:text-amber-400" title="Operating offline: transactions will sync automatically when reconnected">
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-600 dark:text-amber-400" title="No internet. Screens show the data saved on this device. POS orders are kept and sent when the connection is back; other changes need a connection.">
                 <WifiOff className="h-3.5 w-3.5 text-amber-500 animate-pulse" />
-                <span className="hidden sm:inline">Offline Mode</span>
+                <span className="hidden sm:inline">Offline: saved data</span>
               </span>
             )}
+
+            <InstallAppButton />
 
             <a href="/" target="_blank" rel="noopener noreferrer" className="glass-panel hidden md:inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-gray-700 transition hover:text-orange-700 dark:text-gray-200 dark:hover:text-white" title="Open public live website">
               <ExternalLink className="h-3.5 w-3.5 text-orange-500" /> Live Site

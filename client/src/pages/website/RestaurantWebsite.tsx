@@ -675,7 +675,7 @@ export default function RestaurantWebsite() {
         </section>
 
         {/* ======================= FULL MENU SECTION ======================= */}
-        <section id="menu" className="relative py-24">
+        <section id="menu" className="section-wash relative py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
@@ -821,7 +821,7 @@ export default function RestaurantWebsite() {
         </section>
 
         {/* ======================= ABOUT US & STORY SECTION ======================= */}
-        <section id="about" className="relative overflow-hidden py-24 bg-white dark:bg-[#1a1413]">
+        <section id="about" className="section-wash-alt relative overflow-hidden py-24 bg-white dark:bg-[#1a1413]">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
               {/* Left Column: Visual Highlight Box */}
@@ -905,7 +905,7 @@ export default function RestaurantWebsite() {
         </section>
 
         {/* ======================= GALLERY SECTION ======================= */}
-        <section id="gallery" className="relative py-24">
+        <section id="gallery" className="section-wash relative py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div>
@@ -969,7 +969,7 @@ export default function RestaurantWebsite() {
         </section>
 
         {/* ======================= LOCATIONS & OPENING HOURS ======================= */}
-        <section id="locations" className="relative py-24 bg-white dark:bg-[#1a1413]">
+        <section id="locations" className="section-wash-alt relative py-24 bg-white dark:bg-[#1a1413]">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="text-center max-w-2xl mx-auto">
               <div className="text-sm font-semibold text-orange-600 dark:text-orange-400">
@@ -1061,7 +1061,7 @@ export default function RestaurantWebsite() {
         </section>
 
         {/* ======================= TESTIMONIALS & REVIEWS SECTION ======================= */}
-        {hasReviews && <section id="testimonials" className="relative py-24">
+        {hasReviews && <section id="testimonials" className="section-wash relative py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="text-center max-w-2xl mx-auto">
               <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-600 dark:text-orange-400">
@@ -1118,7 +1118,7 @@ export default function RestaurantWebsite() {
         </section>}
 
         {/* ======================= CONTACT & ENQUIRY FORM ======================= */}
-        <section id="contact" className="relative py-24 bg-white dark:bg-[#1a1413]">
+        <section id="contact" className="section-wash-alt relative py-24 bg-white dark:bg-[#1a1413]">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="grid gap-12 lg:grid-cols-2">
               {/* Left Details */}
