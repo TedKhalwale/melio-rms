@@ -1,7 +1,9 @@
 /*
- * Melio service worker: keeps the staff app on the device so the POS opens
- * without internet. Orders, menu and tables data are handled by the app's own
- * offline queue and cache; this never caches API responses.
+ * Melio service worker: keeps the staff app on the device so it opens
+ * without internet. POS orders, menu and tables are handled by the app's own
+ * offline queue (IndexedDB). For every other screen, the last data this
+ * device loaded is kept and shown when the network is down (read only).
+ * That saved data is deleted whenever someone signs in or out (pwa.ts).
  *
  * The build stamps its version into this file, so each deploy is a new
  * worker with a fresh cache. Pages already open keep the version they started
@@ -9,7 +11,11 @@
  */
 const VERSION = '__MELIO_SW_VERSION__';
 const CACHE = `melio-app-${VERSION}`;
-const SHELL = ['/index.html', '/manifest.webmanifest', '/pwa-192.png', '/pwa-512.png', '/pwa-maskable-512.png', '/favicon.svg', '/favicon.png'];
+const SHELL = ['/index.html', '/manifest.webmanifest', '/pwa-192.png', '/pwa-512.png', '/pwa-maskable-512.png', '/apple-touch-icon.png', '/favicon.svg', '/favicon.png', '/brand/melio.png'];
+// Must match OFFLINE_DATA_CACHE in src/lib/pwa.ts. Kept across app updates on purpose.
+const API_CACHE = 'melio-api';
+const FONT_CACHE = 'melio-fonts';
+const API_CACHE_MAX = 400;
 
 const isHtml = (res) => (res.headers.get('content-type') || '').includes('text/html');
 
@@ -56,10 +62,54 @@ self.addEventListener('message', (event) => {
 const isAsset = (url) => url.pathname.startsWith('/assets/');
 const isStatic = (url) => /\.(png|svg|ico|webmanifest|woff2?|jpg|jpeg|webp)$/.test(url.pathname);
 
+// Live or one-off endpoints that must never be answered from a saved copy.
+const NO_OFFLINE_COPY = /^\/api\/(realtime|health|cron|auth\/logout|customer|public\/payments|public\/pay\/)/;
+
+/** Staff data: the network first; the last saved copy only when the network fails. */
+async function apiNetworkFirst(req, url) {
+  // One copy per branch: the same address returns different data per branch.
+  const key = `https://melio-offline.invalid/${encodeURIComponent(url.href)}?branch=${encodeURIComponent(req.headers.get('X-Branch-Id') || '')}`;
+  const cache = await caches.open(API_CACHE);
+  try {
+    const res = await fetch(req);
+    if (res.ok && (res.headers.get('content-type') || '').includes('application/json')) {
+      await cache.put(key, res.clone());
+      const keys = await cache.keys();
+      if (keys.length > API_CACHE_MAX) await Promise.all(keys.slice(0, keys.length - API_CACHE_MAX).map((k) => cache.delete(k)));
+    }
+    return res;
+  } catch (err) {
+    const hit = await cache.match(key);
+    if (hit) return hit;
+    throw err;
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  // Signed-in staff API calls (same site locally, or the API's own address on Vercel).
+  if (url.pathname.startsWith('/api/') && req.headers.has('Authorization') && !NO_OFFLINE_COPY.test(url.pathname)
+      && req.headers.get('accept') !== 'text/event-stream') {
+    event.respondWith(apiNetworkFirst(req, url));
+    return;
+  }
+
+  // Google Fonts: saved copy first, so the app keeps its type offline.
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    event.respondWith((async () => {
+      const cache = await caches.open(FONT_CACHE);
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok || res.type === 'opaque') cache.put(req, res.clone()).catch(() => undefined);
+      return res;
+    })());
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname === '/sw.js' || url.pathname === '/asset-manifest.json') return;
 

@@ -30,6 +30,7 @@ export function registerServiceWorker(force = false) {
   const isStaff = force || !!localStorage.getItem('token') || STAFF_PATHS.test(window.location.pathname);
   if (!isStaff) return;
   started = true;
+  markAsStaffApp();
   const hadController = !!navigator.serviceWorker.controller;
   const register = async () => {
     try {
@@ -62,6 +63,28 @@ export function registerServiceWorker(force = false) {
   });
 }
 
+/** Staff screens install as "Melio" (the website stays "Melio Bay" and isn't offered as an app). */
+function markAsStaffApp() {
+  if (!document.querySelector('link[rel="manifest"]')) {
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = '/manifest.webmanifest';
+    document.head.appendChild(link);
+  }
+  document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content', 'Melio');
+}
+
+/** Screens the service worker saved for offline use (see sw.js). Cleared whenever someone signs in or out. */
+export const OFFLINE_DATA_CACHE = 'melio-api';
+export function clearOfflineData() {
+  if (typeof caches !== 'undefined') caches.delete(OFFLINE_DATA_CACHE).catch(() => undefined);
+}
+
+const isStandalone = () =>
+  window.matchMedia?.('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+// iPhone/iPad (iPadOS reports itself as a Mac with touch): no install prompt, only "Add to Home Screen".
+const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
 export function usePwa() {
   const [, force] = useState(0);
   useEffect(() => {
@@ -71,6 +94,8 @@ export function usePwa() {
   }, []);
   return {
     canInstall: !!installEvent,
+    /** iOS can't show an install prompt; staff add it from the Share menu instead. */
+    needsIosSteps: typeof window !== 'undefined' && !installEvent && isIos() && !isStandalone(),
     install: async () => {
       if (!installEvent) return;
       await installEvent.prompt();

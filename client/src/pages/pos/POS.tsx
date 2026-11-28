@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { usePwa } from '../../lib/pwa';
 import { confirmDialog } from '../../lib/dialogs';
 import { newRequestId } from '../../lib/utils';
 import { Plus, Search, Minus, X, ShoppingCart, Table as TableIcon, ArrowLeft, Clock, CheckCircle, AlertCircle, UtensilsCrossed, WifiOff, UploadCloud, RefreshCw, Trash2 } from 'lucide-react';
@@ -129,7 +128,6 @@ export default function POS() {
   const [selectedModifiers, setSelectedModifiers] = useState<SaleItemModifier[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [activeBranchName, setActiveBranchName] = useState('');
-  const pwa = usePwa();
   const [isOnline, setIsOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
   const [pendingOfflineCount, setPendingOfflineCount] = useState(0);
   const [showOfflineModal, setShowOfflineModal] = useState(false);
@@ -782,11 +780,6 @@ export default function POS() {
         </div>
 
         <div className="flex items-center gap-2">
-          {pwa.canInstall && (
-            <button type="button" onClick={pwa.install} title="Install the POS on this device so it opens without internet" className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-orange-500/30 bg-orange-500/10 px-2.5 py-1 text-xs font-semibold text-orange-600 hover:bg-orange-500/20 dark:text-orange-400">
-              <UploadCloud className="w-3.5 h-3.5 rotate-180" aria-hidden="true" /> Install app
-            </button>
-          )}
           {/* Offline/Online Network Indicator */}
           {!isOnline ? (
             <div className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-amber-600 dark:text-amber-400">

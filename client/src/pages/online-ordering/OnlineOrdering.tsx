@@ -557,34 +557,41 @@ export default function OnlineOrdering() {
       {/* Main Order Layout */}
       <main className="mx-auto w-full max-w-7xl gap-6 sm:gap-8 px-3.5 py-4 sm:px-6 sm:py-8 lg:grid lg:grid-cols-[1fr_360px] min-w-0">
         <section className="w-full max-w-full min-w-0 space-y-4 sm:space-y-6">
-          {/* Top Hero Banner with SpotlightCard */}
-          <SpotlightCard className="w-full max-w-full min-w-0 p-4 sm:p-7 bg-zinc-950 border-orange-500/20 text-white shadow-2xl rounded-2xl sm:rounded-3xl">
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center relative z-10 w-full min-w-0">
+          {/* Top card: warm near-black with faint maroon and orange light, cream type. */}
+          <div className="relative isolate w-full max-w-full min-w-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-ink p-5 sm:p-8 text-cream">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10"
+              style={{
+                backgroundImage:
+                  'radial-gradient(60% 90% at 0% 110%, rgba(104, 15, 22, 0.55), transparent 70%), radial-gradient(45% 70% at 100% -10%, rgba(245, 151, 41, 0.16), transparent 70%)',
+              }}
+            />
+            <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between w-full min-w-0">
               <div className="min-w-0">
-                <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-widest text-orange-400 mb-1">
-                  <Sparkles size={13} /> Order online
-                </div>
-                <h1 className="font-serif text-2xl sm:text-4xl font-bold tracking-tight break-words">
+                <p className="text-sm font-semibold text-orange-400">Order online</p>
+                <h1 className="mt-2 font-serif text-3xl sm:text-[2.75rem] font-extrabold leading-[1.08] tracking-tight break-words">
                   What are you craving today?
                 </h1>
-                <p className="mt-1 text-xs text-gray-400 max-w-md hidden sm:block">
+                <p className="mt-3 max-w-md text-sm text-cream/60">
                   Order ahead for pickup, or have it delivered. Pay by M-Pesa.
                 </p>
               </div>
 
-              {/* Search input */}
+              {/* Search: a cream pill that stands out on the dark card */}
               <div className="relative w-full md:max-w-xs min-w-0">
-                <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" />
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search dishes, ingredients..."
-                  className="w-full rounded-xl bg-zinc-900 border border-white/10 pl-9 pr-8 py-2.5 text-sm text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none transition"
+                  aria-label="Search the menu"
+                  className="w-full rounded-full border-0 !bg-cream pl-10 pr-9 py-3 text-sm font-medium !text-ink placeholder:text-zinc-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
                 />
                 {search && (
                   <button
                     onClick={() => setSearch('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white p-1"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-ink p-1"
                     aria-label="Clear search"
                   >
                     <X size={14} />
@@ -593,48 +600,23 @@ export default function OnlineOrdering() {
               </div>
             </div>
 
-            {/* Quick Micro Badges on Mobile / Full Glass on Desktop */}
-            <div className="mt-4 pt-4 border-t border-white/10 w-full min-w-0">
-              {/* Mobile Quick Row */}
-              <div className="sm:hidden flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-gray-300 font-medium">
-                <span className="inline-flex items-center gap-1 text-orange-400">
-                  <Clock3 size={13} /> ~20-35 mins
-                </span>
-                <span className="inline-flex items-center gap-1 text-amber-400">
-                  <Truck size={13} /> Express Delivery
-                </span>
-                <span className="inline-flex items-center gap-1 text-emerald-400">
-                  <Sparkles size={13} /> Rewards
-                </span>
-              </div>
-
-              {/* Desktop 3-column Glass Badges */}
-              <div className="hidden sm:grid grid-cols-3 gap-3 w-full">
-                <GlassIcon
-                  icon={<Clock3 size={18} />}
-                  label="Express Kitchen"
-                  sublabel="~20-35 mins"
-                  color="orange"
-                  size="sm"
-                />
-                <GlassIcon
-                  icon={<Truck size={18} />}
-                  label="Delivery"
-                  sublabel="To your door"
-                  color="orange"
-                  size="sm"
-                />
-                <GlassIcon
-                  icon={<Sparkles size={18} />}
-                  label="Reward Points"
-                  sublabel="Earn with every order"
-                  color="orange"
-                  size="sm"
-                />
-              </div>
-            </div>
-
-          </SpotlightCard>
+            {/* What to expect: one quiet row on a hairline */}
+            <dl className="mt-7 grid grid-cols-3 border-t border-white/10 pt-5 w-full min-w-0">
+              {[
+                { icon: <Clock3 size={16} />, title: 'Ready in 20–35 min', sub: 'Freshly cooked' },
+                { icon: <Truck size={16} />, title: 'Delivery', sub: 'To your door' },
+                { icon: <Sparkles size={16} />, title: 'Reward points', sub: 'On every order' },
+              ].map((f, i) => (
+                <div key={f.title} className={`flex min-w-0 items-center gap-3 ${i > 0 ? 'border-l border-white/10 pl-3 sm:pl-5' : ''}`}>
+                  <span className="hidden sm:grid h-9 w-9 shrink-0 place-items-center rounded-full border border-orange-400/40 text-orange-400">{f.icon}</span>
+                  <div className="min-w-0">
+                    <dt className="truncate text-xs sm:text-sm font-bold text-cream">{f.title}</dt>
+                    <dd className="truncate text-[11px] sm:text-xs text-cream/55">{f.sub}</dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
+          </div>
 
           {/* Category tabs stay pinned under the header while scrolling the menu */}
           <nav aria-label="Menu categories" style={{ top: headerHeight }} className="glass-raised sticky z-20 -mx-3.5 px-3.5 py-2.5 sm:mx-0 sm:px-3 rounded-none sm:rounded-2xl">

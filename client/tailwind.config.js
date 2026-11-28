@@ -39,6 +39,21 @@ export default {
           800: '#4f0b11',
           900: '#36070b',
         },
+        // Warm greys in place of Tailwind's cold zinc, so older dark surfaces
+        // match the brand's warm near-black (950 = #15100f).
+        zinc: {
+          50: '#faf8f6',
+          100: '#f2eeea',
+          200: '#e4ddd6',
+          300: '#cfc5bc',
+          400: '#a2958b',
+          500: '#776a61',
+          600: '#5a4f48',
+          700: '#3f3632',
+          800: '#2f2624',
+          900: '#1d1716',
+          950: '#15100f',
+        },
         cream: '#f9f8f4',
         ink: '#15100f',
         // Melio brand orange. Prefer these tokens over raw orange-* / hex values
