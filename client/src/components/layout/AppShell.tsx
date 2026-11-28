@@ -2,9 +2,10 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import { useAuth } from '../../contexts/AuthContext';
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { Moon, Sun, Building2, Bell, ChevronDown, Check, ExternalLink, Menu as MenuIcon, X, UtensilsCrossed, WifiOff } from 'lucide-react';
+import { Moon, Sun, Building2, Bell, ChevronDown, Check, ExternalLink, Menu as MenuIcon, X, WifiOff } from 'lucide-react';
 import { notificationApi, branchApi } from '../../services/api';
 import DialogOverlay from '../ui/DialogOverlay';
+import BrandLogo from '../common/BrandLogo';
 
 /** All-day work screens get solid surfaces instead of live blur (see index.css). */
 const WORK_SCREENS = ['/pos', '/kitchen'];
@@ -102,7 +103,7 @@ export default function AppShell({ children }: { children?: React.ReactNode }) {
         <DialogOverlay
           onClose={() => setMobileSidebarOpen(false)}
           label="Navigation"
-          className="fixed inset-0 z-50 flex lg:hidden bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex lg:hidden bg-black/80 animate-in fade-in duration-200"
           onClick={() => setMobileSidebarOpen(false)}
         >
           <div
@@ -134,18 +135,13 @@ export default function AppShell({ children }: { children?: React.ReactNode }) {
             >
               <MenuIcon size={18} />
             </button>
-            <div className="flex items-center gap-2.5">
-              <div className="glass-btn-primary grid h-8 w-8 place-items-center rounded-xl text-white shrink-0">
-                <UtensilsCrossed size={16} />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-bold text-gray-900 dark:text-gray-100 truncate max-w-[120px] sm:max-w-none leading-tight">
-                  {user?.restaurantName || 'Melio'}
+            <div className="flex items-center gap-3">
+              <BrandLogo variant="system" className="h-6 sm:h-7 lg:hidden" />
+              {user?.restaurantName && (
+                <p className="hidden sm:block border-l border-gray-200 pl-3 lg:border-l-0 lg:pl-0 text-sm font-semibold text-gray-600 dark:border-white/10 dark:text-gray-300 truncate max-w-[220px]">
+                  {user.restaurantName}
                 </p>
-                <p className="text-[10px] uppercase tracking-wider text-orange-500 font-semibold hidden sm:block leading-tight">
-                  Management System
-                </p>
-              </div>
+              )}
             </div>
           </div>
 

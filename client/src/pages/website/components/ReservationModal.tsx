@@ -81,7 +81,7 @@ export default function ReservationModal({
   };
 
   return (
-    <DialogOverlay onClose={handleReset} label="Reserve a table" className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto animate-in fade-in duration-200">
+    <DialogOverlay onClose={handleReset} label="Reserve a table" className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 overflow-y-auto animate-in fade-in duration-200">
       <div className="relative w-full max-w-lg rounded-3xl bg-zinc-950 border border-orange-500/20 text-white shadow-2xl p-6 sm:p-8">
         <button
           onClick={handleReset}
@@ -197,7 +197,7 @@ export default function ReservationModal({
                     email,
                   })
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-xs font-bold text-white hover:from-orange-600 hover:to-amber-600 transition shadow-lg shadow-orange-500/25"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-xs font-bold text-white transition"
               >
                 <Printer size={14} />
                 <span>Print Receipt / PDF</span>
@@ -370,7 +370,7 @@ export default function ReservationModal({
                     onClick={() => setSeating(area.id)}
                     className={`rounded-xl py-2 text-xs font-semibold transition border ${
                       seating === area.id
-                        ? 'bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-500/20'
+                        ? 'bg-orange-500 text-white border-orange-500'
                         : 'bg-zinc-900 text-gray-400 border-white/10 hover:border-orange-500/40'
                     }`}
                   >
@@ -394,7 +394,7 @@ export default function ReservationModal({
             <button
               type="submit"
               disabled={loading}
-              className="mt-4 w-full rounded-xl bg-orange-500 py-3.5 text-sm font-bold text-white hover:bg-orange-400 transition shadow-xl shadow-orange-500/25 disabled:opacity-50"
+              className="mt-4 w-full rounded-xl bg-orange-500 py-3.5 text-sm font-bold text-white hover:bg-orange-400 transition disabled:opacity-50"
             >
               {loading ? 'Checking Availability & Booking...' : 'Confirm Table Booking'}
             </button>

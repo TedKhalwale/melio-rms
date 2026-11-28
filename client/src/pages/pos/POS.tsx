@@ -774,7 +774,7 @@ export default function POS() {
   return (
     <div className="h-[calc(100vh-4.25rem)] flex flex-col bg-[#faf9f7] dark:bg-[#0b0b0f] overflow-hidden">
       {/* Top Header Toolbar */}
-      <div className="relative px-3.5 sm:px-5 py-3 border-b border-orange-500/10 dark:border-white/10 flex items-center justify-between bg-white/75 dark:bg-[#0e0e13]/80 backdrop-blur-xl flex-shrink-0 gap-2">
+      <div className="relative px-3.5 sm:px-5 py-3 border-b border-orange-500/10 dark:border-white/10 flex items-center justify-between bg-white/75 dark:bg-[#0e0e13]/80 flex-shrink-0 gap-2">
         <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-orange-400/30 dark:via-white/15 to-transparent pointer-events-none" />
         <div className="min-w-0">
           <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100 truncate">Point of Sale</h1>
@@ -842,7 +842,7 @@ export default function POS() {
 
           <button
             onClick={() => { setShowHeldOrdersModal(true); fetchHeldOrders(); }}
-            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-orange-500/20 bg-white/80 dark:bg-[#121218]/80 backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-100 shadow-sm hover:border-orange-500/40 hover:bg-orange-50/80 dark:hover:bg-white/5 transition-all liquid-glass-card"
+            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-orange-500/20 bg-white/80 dark:bg-[#121218]/80 px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-100 shadow-sm hover:border-orange-500/40 hover:bg-orange-50/80 dark:hover:bg-white/5 transition-all liquid-glass-card"
           >
             <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-500 shrink-0" />
             <span>Held Orders</span>
@@ -850,7 +850,7 @@ export default function POS() {
 
           <button
             onClick={() => setShowOrderTypeModal(true)}
-            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-orange-500/20 bg-white/80 dark:bg-[#121218]/80 backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-100 shadow-sm hover:border-orange-500/40 hover:bg-orange-50/80 dark:hover:bg-white/5 transition-all liquid-glass-card"
+            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-orange-500/20 bg-white/80 dark:bg-[#121218]/80 px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-100 shadow-sm hover:border-orange-500/40 hover:bg-orange-50/80 dark:hover:bg-white/5 transition-all liquid-glass-card"
           >
             <ShoppingCart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-500 shrink-0" />
             <span className="truncate max-w-[80px] sm:max-w-none">{orderType.replace('_', ' ')}</span>
@@ -860,7 +860,7 @@ export default function POS() {
       </div>
 
       {successMessage && (
-        <div className="mx-4 mt-3 bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-md text-emerald-600 dark:text-emerald-400 px-4 py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm flex items-center justify-between flex-shrink-0">
+        <div className="mx-4 mt-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 px-4 py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-2">
             <CheckCircle className="w-4 h-4 text-emerald-500" />
             <span>{successMessage}</span>
@@ -872,7 +872,7 @@ export default function POS() {
       )}
 
       {error && (
-        <div className="mx-4 mt-3 bg-red-500/10 border border-red-500/20 backdrop-blur-md text-red-600 dark:text-red-400 px-4 py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm flex items-center justify-between flex-shrink-0">
+        <div className="mx-4 mt-3 bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 px-4 py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-red-500" />
             <span>{error}</span>
@@ -887,7 +887,7 @@ export default function POS() {
         {/* Left menu panel */}
         <div className={`min-w-0 min-h-0 flex-1 flex-col overflow-hidden ${mobileTab === 'menu' ? 'flex' : 'hidden lg:flex'}`}>
           {/* Search & Categories Toolbar */}
-          <div className="p-3 sm:p-4 border-b border-orange-500/10 dark:border-white/10 flex gap-3 bg-white/60 dark:bg-[#0e0e13]/60 backdrop-blur-md flex-shrink-0">
+          <div className="p-3 sm:p-4 border-b border-orange-500/10 dark:border-white/10 flex gap-3 bg-white/60 dark:bg-[#0e0e13]/60 flex-shrink-0">
             <div className="relative flex-1">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-orange-500/70 pointer-events-none" />
               <input
@@ -895,19 +895,19 @@ export default function POS() {
                 placeholder="Search menu items..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="flex h-9 sm:h-10 w-full rounded-xl border border-orange-500/15 dark:border-white/10 bg-white/80 dark:bg-[#121218]/80 backdrop-blur-md text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 pl-10 pr-4 py-2 text-xs sm:text-sm shadow-sm outline-none transition focus:border-orange-500 focus:ring-4 focus:ring-orange-500/15"
+                className="flex h-9 sm:h-10 w-full rounded-xl border border-orange-500/15 dark:border-white/10 bg-white/80 dark:bg-[#121218]/80 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 pl-10 pr-4 py-2 text-xs sm:text-sm shadow-sm outline-none transition focus:border-orange-500 focus:ring-4 focus:ring-orange-500/15"
               />
             </div>
           </div>
 
-          <div className="p-2.5 sm:p-4 border-b border-orange-500/10 dark:border-white/10 flex gap-2 overflow-x-auto bg-white/40 dark:bg-[#0e0e13]/40 backdrop-blur-md flex-shrink-0 scrollbar-none">
+          <div className="p-2.5 sm:p-4 border-b border-orange-500/10 dark:border-white/10 flex gap-2 overflow-x-auto bg-white/40 dark:bg-[#0e0e13]/40 flex-shrink-0 scrollbar-none">
             {categories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
                   selectedCategory === cat.id
-                    ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-md shadow-orange-500/20'
+                    ? 'bg-maroon text-white'
                     : 'border border-orange-500/10 dark:border-white/10 bg-white/80 dark:bg-[#121218]/80 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-white/5 hover:border-orange-500/30'
                 }`}
               >
@@ -923,7 +923,7 @@ export default function POS() {
                 <button
                   key={item.id}
                   onClick={() => handleAddItem(item)}
-                  className="group relative overflow-hidden rounded-2xl border border-orange-500/15 dark:border-white/10 bg-white/80 dark:bg-[#121218]/85 backdrop-blur-xl p-3 sm:p-3.5 text-left shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card hover:-translate-y-1 hover:border-orange-500/40 dark:hover:border-orange-500/40 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                  className="group relative overflow-hidden rounded-2xl border border-orange-500/15 dark:border-white/10 bg-white/80 dark:bg-[#121218]/85 p-3 sm:p-3.5 text-left shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card hover:-translate-y-1 hover:border-orange-500/40 dark:hover:border-orange-500/40 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
                 >
                   {/* Top Specular Glare Sheen */}
                   <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-orange-400/50 dark:via-white/20 to-transparent pointer-events-none" />
@@ -932,7 +932,7 @@ export default function POS() {
                   <div className="absolute -top-10 -right-10 h-24 w-24 rounded-full bg-orange-500/10 dark:bg-orange-500/5 blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-500" />
 
                   <div className="relative z-10 flex flex-col h-full">
-                    <div className="aspect-square bg-gradient-to-br from-orange-500/5 to-amber-500/5 dark:bg-white/5 border border-orange-500/10 dark:border-white/5 rounded-xl mb-2.5 sm:mb-3 flex items-center justify-center overflow-hidden">
+                    <div className="aspect-square bg-orange-500/5 dark:bg-white/5 border border-orange-500/10 dark:border-white/5 rounded-xl mb-2.5 sm:mb-3 flex items-center justify-center overflow-hidden">
                       <OptimizedImage
                         src={item.image}
                         alt={item.name}
@@ -942,7 +942,7 @@ export default function POS() {
                     <h3 className="font-semibold text-gray-900 dark:text-gray-100 text-xs sm:text-sm truncate tracking-tight">{item.name}</h3>
                     <p className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-2 leading-relaxed flex-1">{item.description || 'Fresh specialty item'}</p>
                     <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-orange-500/10 dark:border-white/5">
-                      <span className="text-xs sm:text-sm font-bold bg-gradient-to-r from-orange-600 to-amber-600 dark:from-orange-400 dark:to-amber-400 bg-clip-text text-transparent">
+                      <span className="text-xs sm:text-sm font-bold text-orange-700 dark:text-orange-400">
                         KES {(item.sellingPrice ?? 0).toLocaleString()}
                       </span>
                       <span className="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-lg bg-orange-500/10 text-orange-500 dark:bg-orange-500/20 group-hover:bg-orange-500 group-hover:text-white transition-colors">
@@ -976,14 +976,14 @@ export default function POS() {
 
           {/* Floating Mobile Cart summary bar when on mobile and in menu tab */}
           {cart.length > 0 && mobileTab === 'menu' && (
-            <div className="lg:hidden absolute bottom-3 inset-x-3 p-3 rounded-2xl border border-orange-500/30 bg-white/95 dark:bg-[#121218]/95 backdrop-blur-2xl flex items-center justify-between shadow-2xl z-20 liquid-glass-card animate-in slide-in-from-bottom duration-200">
+            <div className="lg:hidden absolute bottom-3 inset-x-3 p-3 rounded-2xl border border-orange-500/30 bg-white/95 dark:bg-[#121218]/95 flex items-center justify-between shadow-2xl z-20 liquid-glass-card animate-in slide-in-from-bottom duration-200">
               <div>
                 <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">{cart.reduce((s, i) => s + i.quantity, 0)} items in order</p>
                 <p className="text-base font-extrabold text-orange-600 dark:text-orange-400">KES {getPreviewTotals().total.toLocaleString()}</p>
               </div>
               <button
                 onClick={() => setMobileTab('cart')}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/30 active:scale-95 transition-transform"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-maroon px-4 py-2.5 text-xs sm:text-sm font-bold text-white active:scale-95 transition-transform"
               >
                 <ShoppingCart className="h-4 w-4" /> View Cart →
               </button>
@@ -992,7 +992,7 @@ export default function POS() {
         </div>
 
         {/* Right cart & order panel */}
-        <div className={`min-h-0 w-full lg:w-[min(100%,28rem)] shrink-0 border-l border-orange-500/10 dark:border-white/10 flex-col bg-white/80 dark:bg-[#0e0e13]/85 backdrop-blur-2xl shadow-xl ${mobileTab === 'cart' ? 'flex' : 'hidden lg:flex'}`}>
+        <div className={`min-h-0 w-full lg:w-[min(100%,28rem)] shrink-0 border-l border-orange-500/10 dark:border-white/10 flex-col bg-white/80 dark:bg-[#0e0e13]/85 shadow-xl ${mobileTab === 'cart' ? 'flex' : 'hidden lg:flex'}`}>
           <div className="p-4 border-b border-orange-500/10 dark:border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <button
@@ -1031,7 +1031,7 @@ export default function POS() {
               </div>
             ) : (
               cart.map((item, index) => (
-                <div key={item.id} className="relative overflow-hidden rounded-2xl border border-orange-500/10 dark:border-white/5 bg-white/60 dark:bg-white/[0.03] backdrop-blur-md p-3.5 shadow-sm liquid-glass-card transition-all">
+                <div key={item.id} className="relative overflow-hidden rounded-2xl border border-orange-500/10 dark:border-white/5 bg-white/60 dark:bg-white/[0.03] p-3.5 shadow-sm liquid-glass-card transition-all">
                   <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-orange-400/30 dark:via-white/10 to-transparent pointer-events-none" />
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
@@ -1163,7 +1163,7 @@ export default function POS() {
               )}
             </div>
 
-            <div className="shrink-0 max-h-[42%] overflow-y-auto border-t border-orange-500/10 bg-white/80 dark:border-white/10 dark:bg-[#121218]/90 p-4 space-y-3 backdrop-blur-xl">
+            <div className="shrink-0 max-h-[42%] overflow-y-auto border-t border-orange-500/10 bg-white/80 dark:border-white/10 dark:bg-[#121218]/90 p-4 space-y-3">
               <div className="space-y-1.5">
                 <label className="block text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Discount / Promotion</label>
                 <select value={selectedPromotionId} onChange={e=>{setSelectedPromotionId(e.target.value);if(e.target.value)setManualDiscount(0)}} className="w-full rounded-xl border border-orange-500/15 dark:border-white/10 px-3 py-2 text-xs sm:text-sm bg-white/80 dark:bg-[#121218]/80 text-gray-900 dark:text-gray-100">
@@ -1177,7 +1177,7 @@ export default function POS() {
                 <div className="flex justify-between"><span className="text-gray-500 dark:text-gray-400">{pricesIncludeTax ? "VAT (included)" : "VAT"}</span><span className="font-semibold text-gray-900 dark:text-gray-100">KES {getPreviewTotals().tax.toLocaleString()}</span></div>
                 <div className="flex justify-between"><span className="text-gray-500 dark:text-gray-400">Service</span><span className="font-semibold text-gray-900 dark:text-gray-100">KES {getPreviewTotals().service.toLocaleString()}</span></div>
               </div>
-              <div className="flex justify-between items-center rounded-xl border border-orange-500/20 bg-gradient-to-r from-orange-500/15 to-amber-500/15 px-3.5 py-2.5 text-base font-bold text-gray-900 dark:text-gray-100 liquid-glass-card">
+              <div className="flex justify-between items-center rounded-xl border border-orange-500/20 bg-orange-500/15 px-3.5 py-2.5 text-base font-bold text-gray-900 dark:text-gray-100 liquid-glass-card">
                 <span>Total Amount</span><span className="text-lg text-orange-600 dark:text-orange-400">KES {getPreviewTotals().total.toLocaleString()}</span>
               </div>
               <div className="flex gap-2 pt-1">
@@ -1188,7 +1188,7 @@ export default function POS() {
                   Clear
                 </Button>
               </div>
-              <Button onClick={handleSubmitOrder} disabled={submitting} className="w-full rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 shadow-md shadow-orange-500/20">
+              <Button onClick={handleSubmitOrder} disabled={submitting} className="w-full rounded-xl bg-maroon hover:bg-maroon-600">
                 {submitting ? 'Processing...' : 'Submit Order'}
               </Button>
             </div>
@@ -1215,7 +1215,7 @@ export default function POS() {
                         key={option.id}
                         className={`relative overflow-hidden flex items-center justify-between p-3.5 border rounded-2xl cursor-pointer transition-all liquid-glass-card ${
                           isSelected
-                            ? 'border-orange-500 bg-gradient-to-r from-orange-500/15 to-amber-500/10 dark:border-orange-500 dark:bg-orange-950/30'
+                            ? 'border-orange-500 bg-orange-500/15 dark:border-orange-500 dark:bg-orange-950/30'
                             : 'border-orange-500/15 dark:border-white/10 bg-white/70 dark:bg-[#121218]/70 hover:border-orange-400 dark:hover:border-white/20'
                         }`}
                       >
@@ -1271,7 +1271,7 @@ export default function POS() {
             )}
             <div className="flex justify-end gap-3 pt-2">
               <Button variant="secondary" onClick={() => { setShowModifierModal(false); setSelectedMenuItem(null); }} className="rounded-xl">Cancel</Button>
-              <Button onClick={handleConfirmAddToCart} className="rounded-xl bg-gradient-to-r from-orange-500 to-amber-500">Add to Order</Button>
+              <Button onClick={handleConfirmAddToCart} className="rounded-xl bg-maroon">Add to Order</Button>
             </div>
           </div>
         </Modal>
@@ -1288,7 +1288,7 @@ export default function POS() {
                   disabled={!table.selectable}
                   className={`relative overflow-hidden p-4 border rounded-2xl text-left transition-all liquid-glass-card ${
                     selectedTable?.id === table.id
-                      ? 'border-orange-500 bg-gradient-to-br from-orange-500/20 to-amber-500/10 dark:border-orange-500 dark:bg-orange-950/30 shadow-md shadow-orange-500/10'
+                      ? 'border-orange-500 bg-orange-500/20 dark:border-orange-500 dark:bg-orange-950/30'
                       : table.selectable
                       ? 'border-orange-500/15 dark:border-white/10 bg-white/80 dark:bg-[#121218]/80 hover:border-orange-400 dark:hover:border-orange-500 hover:-translate-y-0.5'
                       : 'border-gray-200/50 dark:border-white/5 bg-gray-50/50 dark:bg-white/[0.02] opacity-50 cursor-not-allowed'
@@ -1323,7 +1323,7 @@ export default function POS() {
                 onClick={() => { setOrderType(type.value); setShowOrderTypeModal(false); if (type.value !== 'DINE_IN') setSelectedTable(null); }}
                 className={`relative overflow-hidden w-full p-4 border rounded-2xl text-left transition-all liquid-glass-card ${
                   orderType === type.value
-                    ? 'border-orange-500 bg-gradient-to-br from-orange-500/20 to-amber-500/10 dark:border-orange-500 dark:bg-orange-950/30 shadow-md shadow-orange-500/10'
+                    ? 'border-orange-500 bg-orange-500/20 dark:border-orange-500 dark:bg-orange-950/30'
                     : 'border-orange-500/15 dark:border-white/10 bg-white/80 dark:bg-[#121218]/80 hover:border-orange-400 dark:hover:border-orange-500 hover:-translate-y-0.5'
                 }`}
               >

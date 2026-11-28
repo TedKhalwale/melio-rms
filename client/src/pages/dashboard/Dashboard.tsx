@@ -166,7 +166,7 @@ export default function Dashboard() {
         </div>
         <button
           onClick={() => { setLoading(true); fetchMetrics(); }}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-500/20 hover:from-orange-600 hover:to-amber-600 transition-all"
+          className="inline-flex items-center gap-2 rounded-xl bg-maroon px-5 py-2.5 text-sm font-semibold text-white transition-all"
         >
           <RefreshCw className="h-4 w-4" /> Try Again
         </button>
@@ -188,7 +188,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-full bg-[#faf9f7] dark:bg-[#0b0b0f] px-5 py-5 md:px-7 md:py-6">
       <div className="mx-auto max-w-[1600px] space-y-5">
-        <section className="relative flex flex-col gap-4 rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card lg:flex-row lg:items-center lg:justify-between">
+        <section className="relative flex flex-col gap-4 rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card lg:flex-row lg:items-center lg:justify-between">
           <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-orange-400/40 dark:via-white/20 to-transparent pointer-events-none" />
           <div className="relative z-10">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-orange-500"><LayoutGrid className="h-3.5 w-3.5" /> Restaurant overview</div>
@@ -196,14 +196,14 @@ export default function Dashboard() {
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Here is what is happening across your restaurant today.</p>
           </div>
           <div className="relative z-10 flex items-center gap-3 self-start lg:self-auto">
-            <div className="hidden rounded-xl border border-orange-500/10 bg-white/60 px-4 py-2 text-right dark:border-white/10 dark:bg-white/[0.03] backdrop-blur-md sm:block">
+            <div className="hidden rounded-xl border border-orange-500/10 bg-white/60 px-4 py-2 text-right dark:border-white/10 dark:bg-white/[0.03] sm:block">
               <div className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Today</div>
               <div className="text-sm font-semibold text-gray-800 dark:text-gray-200">{new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}</div>
             </div>
             <button
               onClick={() => fetchMetrics(true)}
               disabled={refreshing}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-500/20 transition hover:from-orange-600 hover:to-amber-600 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-sm font-semibold text-white transition disabled:opacity-60"
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
               {refreshing ? 'Refreshing...' : 'Refresh'}
@@ -215,7 +215,7 @@ export default function Dashboard() {
           {cards.map(({ label, value, detail, icon: Icon, glow }) => (
             <LiquidGlass key={label} glowColor={glow} blur="xl" className="p-5">
               <div className="flex items-start justify-between">
-                <div className="rounded-xl p-2.5 bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-sm shadow-orange-500/30"><Icon className="h-5 w-5" /></div>
+                <div className="rounded-xl p-2.5 bg-maroon text-white"><Icon className="h-5 w-5" /></div>
                 <ArrowUpRight className="h-4 w-4 text-gray-300 transition group-hover:text-orange-500" />
               </div>
               <div className="mt-6">
@@ -228,7 +228,7 @@ export default function Dashboard() {
         </section>
 
         <section className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-          <div className="xl:col-span-8 relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
+          <div className="xl:col-span-8 relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
             <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-orange-400/40 dark:via-white/20 to-transparent pointer-events-none" />
             <div className="relative z-10 mb-3 flex items-center justify-between">
               <div><h2 className="font-semibold text-gray-900 dark:text-white">Sales performance</h2><p className="text-xs text-gray-500 dark:text-gray-400">Completed sales over the last 7 days</p></div>
@@ -237,14 +237,14 @@ export default function Dashboard() {
             <div className="relative z-10"><TrendChart points={metrics?.salesTrend || []} /></div>
           </div>
 
-          <div className="xl:col-span-4 relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
+          <div className="xl:col-span-4 relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
             <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-orange-400/40 dark:via-white/20 to-transparent pointer-events-none" />
             <div className="relative z-10 flex items-center justify-between"><div><h2 className="font-semibold text-gray-900 dark:text-white">Order flow</h2><p className="text-xs text-gray-500 dark:text-gray-400">Orders by type this week</p></div><ShoppingBag className="h-5 w-5 text-orange-500" /></div>
             <div className="relative z-10 mt-6 space-y-5">
               {orderTypes.length ? orderTypes.map((row) => (
                 <div key={row.type}>
                   <div className="mb-2 flex justify-between text-xs"><span className="font-medium text-gray-700 dark:text-gray-300">{row.type.replace(/_/g, ' ')}</span><span className="text-gray-400">{row.count} orders</span></div>
-                  <div className="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-500" style={{ width: `${Math.max((row.count / maxOrderType) * 100, 8)}%` }} /></div>
+                  <div className="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-white/10"><div className="h-full rounded-full bg-maroon" style={{ width: `${Math.max((row.count / maxOrderType) * 100, 8)}%` }} /></div>
                 </div>
               )) : (
                 <div className="py-10 text-center text-sm text-gray-400 flex flex-col items-center justify-center">
@@ -262,7 +262,7 @@ export default function Dashboard() {
         </section>
 
         <section className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-          <div className="xl:col-span-7 relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
+          <div className="xl:col-span-7 relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
             <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-orange-400/40 dark:via-white/20 to-transparent pointer-events-none" />
             <div className="relative z-10 flex items-center justify-between"><div><h2 className="font-semibold text-gray-900 dark:text-white">Recent orders</h2><p className="text-xs text-gray-500 dark:text-gray-400">The latest activity from your POS and kitchen flow</p></div><Link to="/orders" className="text-xs font-semibold text-orange-600 hover:text-orange-700">View all</Link></div>
             <div className="relative z-10 mt-4 overflow-x-auto">
@@ -279,7 +279,7 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="xl:col-span-5 relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
+          <div className="xl:col-span-5 relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
             <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-orange-400/40 dark:via-white/20 to-transparent pointer-events-none" />
             <div className="relative z-10 flex items-center justify-between"><div><h2 className="font-semibold text-gray-900 dark:text-white">Trending menu</h2><p className="text-xs text-gray-500 dark:text-gray-400">Best-performing items this week</p></div><ChefHat className="h-5 w-5 text-orange-500" /></div>
             <div className="relative z-10 mt-4 space-y-3">
@@ -327,19 +327,19 @@ export default function Dashboard() {
             const pulse = (metrics?.salesTrend || []).slice(-7);
             const maxPulse = Math.max(...pulse.map((point) => point.orders), 1);
             return <>
-              <div className="relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
+              <div className="relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
                 <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-orange-400/40 dark:via-white/20 to-transparent pointer-events-none" />
                 <div className="relative z-10 flex items-center gap-3"><div className="rounded-xl bg-orange-50 p-2.5 text-orange-500 dark:bg-orange-500/10"><UtensilsCrossed className="h-5 w-5" /></div><div><p className="text-xs text-gray-500">Table status</p><p className="text-lg font-bold text-gray-900 dark:text-white">{data?.totalTables || 0} tables</p></div></div>
                 <div className="relative z-10 mt-4 flex items-center gap-4"><DonutChart segments={tableSegments} centerValue={`${data?.totalTables || 0}`} centerLabel="Total tables" /><Legend segments={tableSegments} /></div>
               </div>
 
-              <div className="relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
+              <div className="relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
                 <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-orange-400/40 dark:via-white/20 to-transparent pointer-events-none" />
                 <div className="relative z-10 flex items-center gap-3"><div className="rounded-xl bg-orange-50 p-2.5 text-orange-500 dark:bg-orange-500/10"><Package className="h-5 w-5" /></div><div><p className="text-xs text-gray-500">Menu availability</p><p className="text-lg font-bold text-gray-900 dark:text-white">{data?.activeMenuItems || 0} ready to sell</p></div></div>
                 <div className="relative z-10 mt-4 flex items-center gap-5"><DonutChart segments={menuSegments} centerValue={`${data?.totalMenuItems || 0}`} centerLabel="Menu items" /><div className="flex-1"><Legend segments={menuSegments} /><div className="mt-4 rounded-xl bg-orange-50/70 px-3 py-2.5 text-xs text-orange-700 dark:bg-orange-500/10 dark:text-orange-300"><span className="font-semibold">Menu health:</span> {data?.totalMenuItems ? Math.round(((data?.activeMenuItems || 0) / data.totalMenuItems) * 100) : 0}% of items are available.</div></div></div>
               </div>
 
-              <div className="relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
+              <div className="relative overflow-hidden rounded-2xl md:rounded-3xl border border-orange-500/15 bg-white/80 p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:border-white/10 dark:bg-[#121218]/85 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] liquid-glass-card">
                 <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-orange-400/40 dark:via-white/20 to-transparent pointer-events-none" />
                 <div className="relative z-10 flex items-center justify-between"><div><h2 className="font-semibold text-gray-900 dark:text-white">Service pulse</h2><p className="text-xs text-gray-500 dark:text-gray-400">A quick read on restaurant activity</p></div><Clock3 className="h-5 w-5 text-orange-500" /></div>
                 <div className="relative z-10 mt-5 grid grid-cols-2 gap-3"><div className="rounded-xl border border-orange-100 bg-orange-50/60 p-3 dark:border-orange-500/10 dark:bg-orange-500/5"><p className="text-[10px] font-semibold uppercase tracking-wider text-orange-500">Active orders</p><p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">{data?.pendingOrders || 0}</p><p className="mt-1 text-[10px] text-gray-400">Currently in flow</p></div><div className="rounded-xl border border-orange-500/10 bg-white/40 p-3 dark:border-white/10 dark:bg-white/[0.02]"><p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Low stock</p><p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">{data?.lowStock || 0}</p><p className="mt-1 text-[10px] text-gray-400">Items to review</p></div></div>

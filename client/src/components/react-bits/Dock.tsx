@@ -33,7 +33,7 @@ export function Dock({
       initial={{ y: 50, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-40 items-center gap-2.5 rounded-full border border-orange-500/20 bg-zinc-950/80 px-4 py-2.5 shadow-2xl shadow-black/80 backdrop-blur-xl ${className || 'flex'}`}
+      className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-40 items-center gap-2.5 rounded-full border border-white/10 bg-ink px-4 py-2.5 shadow-lg shadow-black/30 ${className || 'flex'}`}
       aria-label="Floating Quick Navigation"
     >
       {items.map((item, idx) => (
@@ -83,7 +83,7 @@ function DockIcon({
             animate={{ opacity: 1, y: -38, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.9 }}
             transition={{ duration: 0.15 }}
-            className="absolute -top-2 pointer-events-none z-50 whitespace-nowrap rounded-lg border border-orange-500/30 bg-zinc-900/95 px-2.5 py-1 text-[11px] font-semibold text-orange-200 shadow-xl backdrop-blur-md"
+            className="absolute -top-2 pointer-events-none z-50 whitespace-nowrap rounded-lg border border-orange-500/30 bg-zinc-900/95 px-2.5 py-1 text-[11px] font-semibold text-orange-200 shadow-xl"
           >
             {item.label}
           </motion.div>
@@ -99,7 +99,7 @@ function DockIcon({
         whileTap={{ scale: 0.88 }}
         className={`relative flex items-center justify-center rounded-2xl transition-colors duration-200 ${
           item.active
-            ? 'bg-gradient-to-tr from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/40 ring-2 ring-orange-400/50'
+            ? 'bg-maroon text-white ring-2 ring-orange-400/50'
             : 'bg-white/10 text-gray-300 hover:bg-white/20 hover:text-white border border-white/5'
         }`}
         aria-label={item.label}

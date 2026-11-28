@@ -104,9 +104,9 @@ class ReportsErrorBoundary extends React.Component<React.PropsWithChildren, { ha
 }
 
 const ROUTE_TITLES: Record<string, string> = {
-  '/': 'Melio — Proper Kenyan food, order online',
-  '/order-online': 'Order Online — Melio',
-  '/account': 'Customer Account — Melio',
+  '/': 'Melio Bay — Proper Kenyan food, order online',
+  '/order-online': 'Order Online — Melio Bay',
+  '/account': 'Customer Account — Melio Bay',
   '/login': 'Staff Login — Melio',
   '/setup': 'System Setup — Melio',
   '/dashboard': 'Dashboard — Melio',

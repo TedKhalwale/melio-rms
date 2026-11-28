@@ -174,7 +174,7 @@ export default function DeliveryDashboard() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25">
+            <div className="p-2.5 rounded-2xl bg-maroon text-white">
               <Truck size={24} />
             </div>
             <div>
@@ -195,7 +195,7 @@ export default function DeliveryDashboard() {
           <button
             onClick={() => fetchDeliveries(true)}
             disabled={refreshing}
-            className="inline-flex items-center gap-2 rounded-xl bg-white/10 dark:bg-white/5 border border-white/20 dark:border-white/10 px-4 py-2 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-white/20 dark:hover:bg-white/10 transition shadow-sm backdrop-blur-md disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl bg-white/10 dark:bg-white/5 border border-white/20 dark:border-white/10 px-4 py-2 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-white/20 dark:hover:bg-white/10 transition shadow-sm disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 text-orange-500 ${refreshing ? 'animate-spin' : ''}`} />
             {refreshing ? 'Refreshing...' : 'Refresh Orders'}
@@ -205,13 +205,13 @@ export default function DeliveryDashboard() {
 
       {/* Notifications / Alerts */}
       {error && (
-        <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-xs sm:text-sm text-red-600 dark:text-red-400 flex items-center gap-2.5 backdrop-blur-md">
+        <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-xs sm:text-sm text-red-600 dark:text-red-400 flex items-center gap-2.5">
           <AlertCircle size={16} className="shrink-0" />
           <span>{error}</span>
         </div>
       )}
       {successMsg && (
-        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 flex items-center gap-2.5 backdrop-blur-md animate-fadeIn">
+        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 flex items-center gap-2.5 animate-fadeIn">
           <CheckCircle size={16} className="shrink-0" />
           <span>{successMsg}</span>
         </div>
@@ -259,9 +259,9 @@ export default function DeliveryDashboard() {
               key={i}
               type="button"
               onClick={card.onClick}
-              className={`p-4 rounded-2xl border text-left transition-all backdrop-blur-xl relative overflow-hidden group ${
+              className={`p-4 rounded-2xl border text-left transition-all relative overflow-hidden group ${
                 card.active
-                  ? 'border-orange-500 bg-white/80 dark:bg-zinc-900/90 shadow-lg shadow-orange-500/15 scale-[1.02]'
+                  ? 'border-orange-500 bg-white/80 dark:bg-zinc-900/90 scale-[1.02]'
                   : 'border-white/20 dark:border-white/10 bg-white/40 dark:bg-black/30 hover:border-orange-500/40'
               }`}
             >
@@ -287,12 +287,12 @@ export default function DeliveryDashboard() {
             placeholder="Search by order #, customer, address or phone..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-2xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-md border border-white/20 dark:border-white/10 px-4 py-2.5 pl-10 text-xs sm:text-sm text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:border-orange-500 focus:outline-none transition shadow-sm"
+            className="w-full rounded-2xl bg-white/50 dark:bg-zinc-900/50 border border-white/20 dark:border-white/10 px-4 py-2.5 pl-10 text-xs sm:text-sm text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:border-orange-500 focus:outline-none transition shadow-sm"
           />
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
         </div>
 
-        <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-white/40 dark:bg-black/30 border border-white/15 dark:border-white/10 backdrop-blur-md overflow-x-auto">
+        <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-white/40 dark:bg-black/30 border border-white/15 dark:border-white/10 overflow-x-auto">
           {[
             { id: 'ALL', label: 'All' },
             { id: 'READY', label: 'Pending / Ready' },
@@ -304,7 +304,7 @@ export default function DeliveryDashboard() {
               onClick={() => setFilter(tab.id as any)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
                 filter === tab.id
-                  ? 'bg-orange-500 text-white shadow-md shadow-orange-500/25'
+                  ? 'bg-orange-500 text-white'
                   : 'text-gray-600 dark:text-gray-400 hover:text-orange-500'
               }`}
             >
@@ -321,7 +321,7 @@ export default function DeliveryDashboard() {
           <p className="text-xs uppercase tracking-widest text-gray-400">Loading delivery map orders...</p>
         </div>
       ) : filteredOrders.length === 0 ? (
-        <div className="py-16 text-center rounded-3xl border border-white/15 dark:border-white/10 bg-white/30 dark:bg-black/20 backdrop-blur-xl">
+        <div className="py-16 text-center rounded-3xl border border-white/15 dark:border-white/10 bg-white/30 dark:bg-black/20">
           <Truck size={40} className="text-gray-400 mx-auto mb-3 opacity-60" />
           <h3 className="text-base font-bold text-gray-900 dark:text-gray-100">No Delivery Orders Found</h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 max-w-md mx-auto">
@@ -350,7 +350,7 @@ export default function DeliveryDashboard() {
             return (
               <div
                 key={order.id}
-                className="rounded-3xl border border-white/20 dark:border-white/10 bg-white/70 dark:bg-zinc-900/80 backdrop-blur-2xl shadow-xl overflow-hidden flex flex-col transition hover:shadow-2xl hover:border-orange-500/40"
+                className="rounded-3xl border border-white/20 dark:border-white/10 bg-white/70 dark:bg-zinc-900/80 shadow-xl overflow-hidden flex flex-col transition hover:shadow-2xl hover:border-orange-500/40"
               >
                 {/* Order Top Bar */}
                 <div className="p-4 sm:p-5 border-b border-orange-500/10 dark:border-white/5 flex items-start justify-between gap-3">
@@ -458,7 +458,7 @@ export default function DeliveryDashboard() {
                         type="button"
                         onClick={() => handleUpdateStatus(order.id, 'OUT_FOR_DELIVERY')}
                         disabled={isUpdating}
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-lg shadow-orange-500/25 hover:from-orange-600 hover:to-amber-600 transition disabled:opacity-50"
+                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-maroon text-white text-xs font-bold transition disabled:opacity-50"
                       >
                         <Navigation size={14} />
                         <span>Pick Up & Start Delivery</span>

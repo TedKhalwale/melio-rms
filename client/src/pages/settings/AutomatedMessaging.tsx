@@ -161,7 +161,7 @@ export default function AutomatedMessaging() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25">
+            <div className="p-2.5 rounded-2xl bg-maroon text-white">
               <Sparkles size={24} />
             </div>
             <div>
@@ -180,7 +180,7 @@ export default function AutomatedMessaging() {
 
         <button
           onClick={fetchTemplates}
-          className="inline-flex items-center gap-2 rounded-xl bg-white/10 dark:bg-white/5 border border-white/20 dark:border-white/10 px-4 py-2 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-white/20 dark:hover:bg-white/10 transition shadow-sm backdrop-blur-md"
+          className="inline-flex items-center gap-2 rounded-xl bg-white/10 dark:bg-white/5 border border-white/20 dark:border-white/10 px-4 py-2 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-white/20 dark:hover:bg-white/10 transition shadow-sm"
         >
           <RefreshCw size={14} className="text-orange-500" />
           <span>Reload Templates</span>
@@ -192,7 +192,7 @@ export default function AutomatedMessaging() {
       {/* Status banner */}
       {statusMessage && (
         <div
-          className={`rounded-2xl border p-4 text-xs sm:text-sm flex items-center gap-2.5 backdrop-blur-md animate-fadeIn ${
+          className={`rounded-2xl border p-4 text-xs sm:text-sm flex items-center gap-2.5 animate-fadeIn ${
             statusMessage.type === 'success'
               ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
               : 'border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400'
@@ -204,7 +204,7 @@ export default function AutomatedMessaging() {
       )}
 
       {/* Guide Banner */}
-      <div className="rounded-3xl border border-orange-500/20 bg-gradient-to-r from-orange-500/10 via-amber-500/5 to-transparent p-5 backdrop-blur-xl shadow-lg">
+      <div className="rounded-3xl border border-orange-500/20 bg-gradient-to-r from-orange-500/10 via-amber-500/5 to-transparent p-5 shadow-lg">
         <div className="flex items-start gap-3">
           <div className="p-2 rounded-xl bg-orange-500/20 text-orange-500 shrink-0">
             <Info size={18} />
@@ -235,7 +235,7 @@ export default function AutomatedMessaging() {
             return (
               <div
                 key={tmpl.action}
-                className="rounded-3xl border border-white/20 dark:border-white/10 bg-white/70 dark:bg-zinc-900/80 backdrop-blur-2xl shadow-xl overflow-hidden transition-all hover:border-orange-500/30"
+                className="rounded-3xl border border-white/20 dark:border-white/10 bg-white/70 dark:bg-zinc-900/80 shadow-xl overflow-hidden transition-all hover:border-orange-500/30"
               >
                 {/* Action Card Top Bar */}
                 <div className="p-4 sm:p-5 border-b border-orange-500/10 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-orange-500/5 via-transparent to-transparent">
@@ -243,7 +243,7 @@ export default function AutomatedMessaging() {
                     <div
                       className={`p-2.5 rounded-2xl ${
                         tmpl.enabled
-                          ? 'bg-orange-500 text-white shadow-md shadow-orange-500/30'
+                          ? 'bg-orange-500 text-white'
                           : 'bg-gray-200 dark:bg-zinc-800 text-gray-400'
                       }`}
                     >
@@ -266,7 +266,7 @@ export default function AutomatedMessaging() {
 
                   {/* Enable Switch & Channel Selector */}
                   <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-2 bg-white/50 dark:bg-black/30 border border-white/15 dark:border-white/10 rounded-2xl p-1 backdrop-blur-md">
+                    <div className="flex items-center gap-2 bg-white/50 dark:bg-black/30 border border-white/15 dark:border-white/10 rounded-2xl p-1">
                       {(['EMAIL', 'SMS', 'BOTH'] as const).map((ch) => (
                         <button
                           key={ch}
@@ -310,7 +310,7 @@ export default function AutomatedMessaging() {
                       type="text"
                       value={tmpl.subject}
                       onChange={(e) => handleFieldChange(tmpl.action, 'subject', e.target.value)}
-                      className="w-full rounded-2xl bg-white/60 dark:bg-zinc-800/60 border border-white/20 dark:border-white/10 px-4 py-2.5 text-xs sm:text-sm text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:border-orange-500 focus:outline-none transition shadow-sm backdrop-blur-md"
+                      className="w-full rounded-2xl bg-white/60 dark:bg-zinc-800/60 border border-white/20 dark:border-white/10 px-4 py-2.5 text-xs sm:text-sm text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:border-orange-500 focus:outline-none transition shadow-sm"
                     />
                   </div>
 
@@ -341,7 +341,7 @@ export default function AutomatedMessaging() {
                       rows={6}
                       value={tmpl.template}
                       onChange={(e) => handleFieldChange(tmpl.action, 'template', e.target.value)}
-                      className="w-full rounded-2xl bg-white/60 dark:bg-zinc-800/60 border border-white/20 dark:border-white/10 p-4 text-xs sm:text-sm font-sans text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:border-orange-500 focus:outline-none transition shadow-sm backdrop-blur-md leading-relaxed"
+                      className="w-full rounded-2xl bg-white/60 dark:bg-zinc-800/60 border border-white/20 dark:border-white/10 p-4 text-xs sm:text-sm font-sans text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:border-orange-500 focus:outline-none transition shadow-sm leading-relaxed"
                     />
                   </div>
 
@@ -371,7 +371,7 @@ export default function AutomatedMessaging() {
                       type="button"
                       onClick={() => handleSave(tmpl.action)}
                       disabled={isSaving}
-                      className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-md shadow-orange-500/25 hover:from-orange-600 hover:to-amber-600 transition disabled:opacity-50"
+                      className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-maroon text-white text-xs font-bold transition disabled:opacity-50"
                     >
                       <Check size={14} />
                       <span>{isSaving ? 'Saving...' : 'Save Template'}</span>
@@ -386,8 +386,8 @@ export default function AutomatedMessaging() {
 
       {/* Preview Modal */}
       {previewTemplate && (
-        <DialogOverlay onClose={() => setPreviewTemplate(null)} label="Message preview" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="w-full max-w-lg rounded-3xl border border-white/20 bg-white/95 dark:bg-[#111116]/95 backdrop-blur-2xl shadow-2xl overflow-hidden p-6 space-y-4">
+        <DialogOverlay onClose={() => setPreviewTemplate(null)} label="Message preview" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fadeIn">
+          <div className="w-full max-w-lg rounded-3xl border border-white/20 bg-white/95 dark:bg-[#111116]/95 shadow-2xl overflow-hidden p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-orange-500/10 pb-3">
               <div className="flex items-center gap-2">
                 <div className="p-2 rounded-xl bg-orange-500/15 text-orange-500">
@@ -442,10 +442,10 @@ export default function AutomatedMessaging() {
 
       {/* Test Message Modal */}
       {testModalTemplate && (
-        <DialogOverlay onClose={() => setTestModalTemplate(null)} label="Send test message" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+        <DialogOverlay onClose={() => setTestModalTemplate(null)} label="Send test message" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fadeIn">
           <form
             onSubmit={handleSendTest}
-            className="w-full max-w-md rounded-3xl border border-white/20 bg-white/95 dark:bg-[#111116]/95 backdrop-blur-2xl shadow-2xl overflow-hidden p-6 space-y-4"
+            className="w-full max-w-md rounded-3xl border border-white/20 bg-white/95 dark:bg-[#111116]/95 shadow-2xl overflow-hidden p-6 space-y-4"
           >
             <div className="flex items-center justify-between border-b border-orange-500/10 pb-3">
               <div className="flex items-center gap-2">
@@ -508,7 +508,7 @@ export default function AutomatedMessaging() {
               <button
                 type="submit"
                 disabled={testingAction === testModalTemplate.action}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-md shadow-orange-500/25 hover:from-orange-600 transition disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-maroon text-white text-xs font-bold hover:from-orange-600 transition disabled:opacity-50"
               >
                 <Send size={13} />
                 <span>{testingAction === testModalTemplate.action ? 'Dispatching...' : 'Dispatch Test'}</span>

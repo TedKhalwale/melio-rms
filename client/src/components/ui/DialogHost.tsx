@@ -72,7 +72,7 @@ function PromptView({ request }: { request: PromptRequest }) {
             placeholder={request.placeholder}
             rows={3}
             data-autofocus
-            className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/30 dark:border-white/15 dark:bg-[#0d0d11]"
+            className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/30 dark:border-white/15 dark:bg-[#171211]"
           />
         ) : (
           <input
@@ -81,7 +81,7 @@ function PromptView({ request }: { request: PromptRequest }) {
             onChange={(e) => setValue(e.target.value)}
             placeholder={request.placeholder}
             data-autofocus
-            className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/30 dark:border-white/15 dark:bg-[#0d0d11]"
+            className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/30 dark:border-white/15 dark:bg-[#171211]"
           />
         )}
         <div className="mt-6 flex justify-end gap-2">
@@ -94,7 +94,7 @@ function PromptView({ request }: { request: PromptRequest }) {
 }
 
 const fieldClass =
-  'w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/30 dark:border-white/15 dark:bg-[#0d0d11]';
+  'w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/30 dark:border-white/15 dark:bg-[#171211]';
 
 /** Manager picks their name and types their PIN on the device in front of them. */
 function ApprovalView({ request }: { request: ApprovalRequest }) {
@@ -187,7 +187,7 @@ function ApprovalView({ request }: { request: ApprovalRequest }) {
 const TONE = {
   error: { icon: AlertCircle, className: 'border-red-500/30 bg-red-50 text-red-800 dark:bg-red-950/90 dark:text-red-200' },
   success: { icon: CheckCircle2, className: 'border-emerald-500/30 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/90 dark:text-emerald-200' },
-  info: { icon: Info, className: 'border-orange-500/30 bg-white text-gray-800 dark:bg-[#121218] dark:text-gray-100' },
+  info: { icon: Info, className: 'border-orange-500/30 bg-white text-gray-800 dark:bg-[#1d1716] dark:text-gray-100' },
 };
 
 /** Renders confirmDialog / promptDialog / notify. Mount once near the root. */

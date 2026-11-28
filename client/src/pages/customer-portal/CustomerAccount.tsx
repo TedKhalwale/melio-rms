@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import BrandLogo from '../../components/common/BrandLogo';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   User,
@@ -11,7 +12,6 @@ import {
   Mail,
   ArrowRight,
   LogOut,
-  UtensilsCrossed,
   Sparkles,
   RotateCcw,
   CheckCircle2,
@@ -147,7 +147,7 @@ export default function CustomerAccount() {
 
   if (isLoading || dataLoading) {
     return (
-      <div className="min-h-screen grid place-items-center bg-[#0d0d11] text-orange-400">
+      <div className="min-h-screen grid place-items-center bg-ink text-orange-400">
         <div className="flex flex-col items-center gap-3">
           <div className="h-10 w-10 animate-spin rounded-full border-4 border-orange-500 border-t-transparent" />
           <span className="text-sm font-serif tracking-widest uppercase text-gray-300">Loading Diners Hub...</span>
@@ -158,19 +158,11 @@ export default function CustomerAccount() {
 
   if (!isAuthenticated) {
     return (
-      <div className="site-glass glass-backdrop glass-backdrop-fixed relative glass-dark min-h-screen text-gray-100 flex flex-col justify-between p-4 selection:bg-orange-500 selection:text-white overflow-hidden">
-        <div className="pointer-events-none fixed -top-40 -right-40 h-96 w-96 rounded-full bg-orange-500/15 blur-[140px]" />
-        <div className="pointer-events-none fixed top-1/2 -left-40 h-96 w-96 rounded-full bg-amber-500/10 blur-[140px]" />
+      <div className="site-glass glass-backdrop relative glass-dark min-h-screen text-gray-100 flex flex-col justify-between p-4 selection:bg-orange-500 selection:text-white overflow-hidden">
 
         <header className="mx-auto w-full max-w-6xl flex items-center justify-between py-4">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-orange-500 text-white shadow-lg shadow-orange-500/25 group-hover:scale-105 transition">
-              <UtensilsCrossed size={20} />
-            </div>
-            <div>
-              <div className="font-serif font-extrabold text-lg text-white">Melio</div>
-              <div className="text-[10px] uppercase tracking-[0.2em] text-orange-400">Customer & Loyalty Portal</div>
-            </div>
+            <BrandLogo variant="site" on="dark" className="h-9" />
           </Link>
           <Link to="/" className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/10 transition">
             Back to Website
@@ -178,7 +170,7 @@ export default function CustomerAccount() {
         </header>
 
         <main className="mx-auto w-full max-w-md my-auto py-8">
-          <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-2xl p-8 shadow-2xl text-center">
+          <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-8 shadow-2xl text-center">
             <div className="mx-auto w-16 h-16 rounded-2xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400 mb-4">
               <Award size={32} />
             </div>
@@ -190,7 +182,7 @@ export default function CustomerAccount() {
               <button
                 type="button"
                 onClick={() => setAuthModalOpen(true)}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-orange-500 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-xl shadow-orange-500/25 hover:bg-orange-600 transition"
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-orange-500 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-orange-600 transition"
               >
                 <User size={16} /> Sign In / Create Account
               </button>
@@ -221,24 +213,18 @@ export default function CustomerAccount() {
   }
 
   return (
-    <div className="site-glass glass-backdrop glass-backdrop-fixed relative min-h-screen text-slate-800 dark:text-gray-100 antialiased">
+    <div className="site-glass glass-backdrop relative min-h-screen text-slate-800 dark:text-gray-100 antialiased">
       {/* Top Header */}
-      <header className="glass-raised glass-dark border-x-0 border-t-0 sticky top-0 z-30 text-white">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-ink text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-orange-500 text-white shadow-lg shadow-orange-500/25">
-              <UtensilsCrossed size={20} />
-            </div>
-            <div>
-              <div className="font-serif text-lg font-bold">{restaurant?.name || 'Melio'}</div>
-              <div className="text-[10px] uppercase tracking-[0.2em] text-orange-400">Guest Experience Hub</div>
-            </div>
+            <BrandLogo variant="site" on="dark" className="h-9" />
           </Link>
 
           <div className="flex items-center gap-3">
             <Link
               to="/order-online"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-orange-600 transition shadow-md shadow-orange-500/20"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-orange-600 transition"
             >
               <ShoppingBag size={14} /> Order Menu
             </Link>
@@ -256,7 +242,6 @@ export default function CustomerAccount() {
       <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
         {/* Welcome & Loyalty Card with React Bits SpotlightCard */}
         <SpotlightCard className="p-6 sm:p-8 text-white shadow-2xl mb-8 border-orange-500/20 bg-zinc-950">
-          <div className="absolute -right-10 -bottom-10 h-48 w-48 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-orange-400 mb-2">
@@ -271,7 +256,7 @@ export default function CustomerAccount() {
             </div>
 
             {/* Loyalty Balance Card with React Bits GlassIcon & CountUp */}
-            <div className="flex items-center gap-4 rounded-2xl bg-zinc-900/90 border border-white/10 p-4 sm:p-5 backdrop-blur-sm shadow-xl">
+            <div className="flex items-center gap-4 rounded-2xl bg-zinc-900/90 border border-white/10 p-4 sm:p-5 shadow-xl">
               <GlassIcon
                 icon={<Award size={22} />}
                 color="gold"
@@ -305,7 +290,7 @@ export default function CustomerAccount() {
                 onClick={() => setActiveTab(tab.id as TabType)}
                 className={`flex items-center gap-2 whitespace-nowrap rounded-2xl px-5 py-3 text-xs font-bold uppercase tracking-wider transition ${
                   active
-                    ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/25'
+                    ? 'bg-orange-500 text-white'
                     : 'bg-white text-slate-600 hover:bg-orange-50 dark:bg-zinc-900/90 dark:text-gray-300 dark:hover:bg-zinc-800'
                 }`}
               >
@@ -392,7 +377,7 @@ export default function CustomerAccount() {
                 </p>
                 <Link
                   to="/order-online"
-                  className="mt-5 inline-flex items-center rounded-xl bg-orange-500 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-orange-600 transition shadow-md shadow-orange-500/25"
+                  className="mt-5 inline-flex items-center rounded-xl bg-orange-500 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-orange-600 transition"
                 >
                   Start an Order <ArrowRight size={14} className="ml-1.5" />
                 </Link>
@@ -444,7 +429,7 @@ export default function CustomerAccount() {
 
                     <button
                       onClick={() => handleReorder(order)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white hover:bg-orange-600 transition shadow-md shadow-orange-500/20"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white hover:bg-orange-600 transition"
                     >
                       <RotateCcw size={13} /> Re-order
                     </button>
@@ -467,7 +452,7 @@ export default function CustomerAccount() {
                 </p>
                 <Link
                   to="/"
-                  className="mt-5 inline-flex items-center rounded-xl bg-orange-500 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-orange-600 transition shadow-md shadow-orange-500/25"
+                  className="mt-5 inline-flex items-center rounded-xl bg-orange-500 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-orange-600 transition"
                 >
                   Reserve a Table <ArrowRight size={14} className="ml-1.5" />
                 </Link>
@@ -570,7 +555,7 @@ export default function CustomerAccount() {
                 </p>
                 <Link
                   to="/order-online"
-                  className="mt-5 inline-flex items-center rounded-xl bg-orange-500 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-orange-600 transition shadow-md shadow-orange-500/25"
+                  className="mt-5 inline-flex items-center rounded-xl bg-orange-500 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-orange-600 transition"
                 >
                   Explore Menu <ArrowRight size={14} className="ml-1.5" />
                 </Link>
@@ -589,7 +574,7 @@ export default function CustomerAccount() {
                         ) : (
                           <div className="grid h-full place-items-center text-4xl">🍽️</div>
                         )}
-                        <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-orange-400 backdrop-blur-md">
+                        <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-orange-400">
                           {money(dish.sellingPrice, restaurant?.currency)}
                         </span>
                       </div>
@@ -604,7 +589,7 @@ export default function CustomerAccount() {
                     <div className="p-5 pt-0">
                       <Link
                         to="/order-online"
-                        className="w-full flex items-center justify-center gap-1.5 rounded-xl bg-orange-500 py-2.5 text-xs font-bold text-white hover:bg-orange-600 transition shadow-md shadow-orange-500/20"
+                        className="w-full flex items-center justify-center gap-1.5 rounded-xl bg-orange-500 py-2.5 text-xs font-bold text-white hover:bg-orange-600 transition"
                       >
                         <ShoppingBag size={14} /> Add to Cart
                       </Link>
@@ -724,7 +709,7 @@ export default function CustomerAccount() {
               <button
                 type="submit"
                 disabled={profileSaving}
-                className="mt-4 rounded-xl bg-orange-500 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-orange-600 transition shadow-lg shadow-orange-500/25 disabled:opacity-50"
+                className="mt-4 rounded-xl bg-orange-500 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-orange-600 transition disabled:opacity-50"
               >
                 {profileSaving ? 'Saving...' : 'Save Profile Changes'}
               </button>

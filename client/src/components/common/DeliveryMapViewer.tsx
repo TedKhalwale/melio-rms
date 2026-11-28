@@ -188,7 +188,7 @@ export default function DeliveryMapViewer({
   const cleanText = safeAddress.replace(/\s*\[geo:[-\d.]+,\s*[-\d.]+\]/, '');
 
   return (
-    <div className="rounded-2xl overflow-hidden border border-orange-500/20 bg-white/70 dark:bg-[#111116]/80 backdrop-blur-xl shadow-xl transition-all">
+    <div className="rounded-2xl overflow-hidden border border-orange-500/20 bg-white/70 dark:bg-[#111116]/80 shadow-xl transition-all">
       {/* Map Header */}
       <div className="p-3 bg-gradient-to-r from-orange-500/10 via-amber-500/5 to-transparent border-b border-orange-500/15 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
@@ -208,7 +208,7 @@ export default function DeliveryMapViewer({
             href={googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-[11px] font-semibold shadow-md shadow-orange-500/25 hover:from-orange-600 hover:to-amber-600 transition"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-maroon text-white text-[11px] font-semibold transition"
           >
             <Navigation size={11} />
             <span>Turn-by-Turn GPS</span>
@@ -221,7 +221,7 @@ export default function DeliveryMapViewer({
       <div className="relative">
         <div ref={containerRef} className="w-full h-48 sm:h-56 z-0" />
         <div className="absolute top-2 left-2 z-[400] pointer-events-none">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-semibold text-white border border-white/10">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 text-[10px] font-semibold text-white border border-white/10">
             <Compass size={10} className="text-orange-400 animate-spin" /> Live OpenStreetMap Pin
           </span>
         </div>

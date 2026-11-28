@@ -41,11 +41,11 @@ export default function GalleryLightbox({
   const current = items[currentIndex];
 
   return (
-    <DialogOverlay onClose={onClose} label="Gallery image" className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 sm:p-6 transition-all duration-300">
+    <DialogOverlay onClose={onClose} label="Gallery image" className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-6 transition-all duration-300">
       {/* Close button */}
       <button
         onClick={onClose}
-        className="absolute top-5 right-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20"
+        className="absolute top-5 right-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
         aria-label="Close lightbox"
       >
         <X size={22} />
@@ -54,7 +54,7 @@ export default function GalleryLightbox({
       {/* Prev button */}
       <button
         onClick={() => onNavigate((currentIndex - 1 + items.length) % items.length)}
-        className="absolute left-4 top-1/2 z-10 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition hover:bg-orange-500 hover:text-white"
+        className="absolute left-4 top-1/2 z-10 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-orange-500 hover:text-white"
         aria-label="Previous image"
       >
         <ChevronLeft size={26} />
@@ -63,7 +63,7 @@ export default function GalleryLightbox({
       {/* Next button */}
       <button
         onClick={() => onNavigate((currentIndex + 1) % items.length)}
-        className="absolute right-4 top-1/2 z-10 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition hover:bg-orange-500 hover:text-white"
+        className="absolute right-4 top-1/2 z-10 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-orange-500 hover:text-white"
         aria-label="Next image"
       >
         <ChevronRight size={26} />
