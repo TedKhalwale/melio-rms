@@ -667,33 +667,19 @@ export default function RestaurantWebsite() {
                   </li>
                 ))}
               </ul>
-
-              {/* Hand-drawn style arrow from the bowl to the promises (wide screens only, decorative). */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 220 260"
-                className="pointer-events-none absolute -right-44 bottom-2 hidden h-60 w-52 text-orange-400/80 xl:block"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              >
-                <path d="M205 8 C 120 40, 105 140, 170 180 S 150 252, 22 236" />
-                <path d="M38 226 L20 236 L38 246" />
-              </svg>
             </div>
           </div>
 
           {/* Bowl held from the right edge: the arm must touch the screen edge, so it is pinned to the section's right side. */}
           <div className="relative -mt-4 pb-8 lg:static lg:m-0 lg:p-0">
-            <div aria-hidden="true" className="absolute right-[10%] top-1/3 -z-10 h-2/3 w-2/3 rounded-full bg-orange-500/25 blur-3xl lg:right-[12%] lg:top-[22%] lg:h-[50%] lg:w-[34%]" />
+            <div aria-hidden="true" className="absolute right-[15%] top-1/4 -z-10 h-2/3 w-2/3 rounded-full bg-orange-500/25 blur-3xl lg:right-[18%] lg:top-[24%] lg:h-[46%] lg:w-[38%]" />
             <img
-              src="/images/hero/bowl.webp"
+              src="/images/hero/bowl-hand.webp"
               alt="Pilau topped with grilled chicken, served in a black bowl"
-              width={630}
-              height={900}
+              width={1120}
+              height={1024}
               fetchPriority="high"
-              className="ml-auto block w-[82%] max-w-[420px] drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)] sm:w-[60%] lg:absolute lg:right-0 lg:top-1/2 lg:w-[36vw] xl:w-[40vw] lg:max-w-[640px] lg:-translate-y-[48%]"
+              className="ml-auto block w-[92%] max-w-[520px] drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)] sm:w-[70%] lg:absolute lg:right-0 lg:top-1/2 lg:w-[44vw] xl:w-[47vw] lg:max-w-[780px] lg:-translate-y-[46%]"
             />
 
             {/* Featured dish card */}
