@@ -770,7 +770,7 @@ export default function POS() {
   }
 
   return (
-    <div className="h-[calc(100vh-4.25rem)] flex flex-col bg-[#faf9f7] dark:bg-[#0b0b0f] overflow-hidden">
+    <div className="h-[calc(100vh-4.25rem)] supports-[height:100dvh]:h-[calc(100dvh-4.25rem)] flex flex-col bg-[#faf9f7] dark:bg-[#0b0b0f] overflow-hidden">
       {/* Top Header Toolbar */}
       <div className="relative px-3.5 sm:px-5 py-3 border-b border-orange-500/10 dark:border-white/10 flex items-center justify-between bg-white/75 dark:bg-[#0e0e13]/80 flex-shrink-0 gap-2">
         <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-orange-400/30 dark:via-white/15 to-transparent pointer-events-none" />
@@ -985,7 +985,8 @@ export default function POS() {
         </div>
 
         {/* Right cart & order panel */}
-        <div className={`min-h-0 w-full lg:w-[min(100%,28rem)] shrink-0 border-l border-orange-500/10 dark:border-white/10 flex-col bg-white/80 dark:bg-[#0e0e13]/85 shadow-xl ${mobileTab === 'cart' ? 'flex' : 'hidden lg:flex'}`}>
+        {/* Phones: the whole panel scrolls (items, customer, totals, Submit). Desktop: only the item list scrolls. */}
+        <div className={`min-h-0 flex-1 lg:flex-none overflow-y-auto overscroll-contain lg:overflow-hidden w-full lg:w-[min(100%,28rem)] shrink-0 border-l border-orange-500/10 dark:border-white/10 flex-col bg-white/80 dark:bg-[#0e0e13]/85 shadow-xl ${mobileTab === 'cart' ? 'flex' : 'hidden lg:flex'}`}>
           <div className="p-4 border-b border-orange-500/10 dark:border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <button
@@ -1013,7 +1014,9 @@ export default function POS() {
             )}
           </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto p-4 space-y-3">
+          {/* Laptop/desktop: items + customer share one scroll area so totals and Submit stay pinned and visible. */}
+          <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:flex lg:flex-col">
+          <div className="shrink-0 lg:flex-1 p-4 space-y-3">
             {cart.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full text-center py-12">
                 <div className="h-12 w-12 rounded-2xl bg-orange-500/10 flex items-center justify-center text-orange-500 mb-3">
@@ -1082,7 +1085,6 @@ export default function POS() {
           </div>
 
           {cart.length > 0 && (
-            <>
             <div className="shrink-0 border-t border-orange-500/10 dark:border-white/10 p-3 space-y-1.5 bg-white/40 dark:bg-white/[0.02]">
               <label className="block text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Customer (optional)</label>
               <select
@@ -1155,8 +1157,12 @@ export default function POS() {
                 </>
               )}
             </div>
+          )}
+          </div>
 
-            <div className="shrink-0 max-h-[42%] overflow-y-auto border-t border-orange-500/10 bg-white/80 dark:border-white/10 dark:bg-[#121218]/90 p-4 space-y-3">
+          {cart.length > 0 && (
+
+            <div className="shrink-0 lg:max-h-[60%] lg:overflow-y-auto border-t border-orange-500/10 bg-white/80 dark:border-white/10 dark:bg-[#121218]/90 p-4 space-y-3">
               <div className="space-y-1.5">
                 <label className="block text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Discount / Promotion</label>
                 <select value={selectedPromotionId} onChange={e=>{setSelectedPromotionId(e.target.value);if(e.target.value)setManualDiscount(0)}} className="w-full rounded-xl border border-orange-500/15 dark:border-white/10 px-3 py-2 text-xs sm:text-sm bg-white/80 dark:bg-[#121218]/80 text-gray-900 dark:text-gray-100">
@@ -1185,7 +1191,6 @@ export default function POS() {
                 {submitting ? 'Processing...' : 'Submit Order'}
               </Button>
             </div>
-            </>
           )}
         </div>
       </div>
