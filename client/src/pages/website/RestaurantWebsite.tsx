@@ -27,6 +27,8 @@ import {
   Image as ImageIcon,
   Home as HomeIcon,
   MessageCircle,
+  Bike,
+  Leaf,
 } from 'lucide-react';
 import { publicOrderingApi, websiteApi } from '../../services/api';
 import { useCustomerAuth } from '../../contexts/CustomerAuthContext';
@@ -254,17 +256,15 @@ export default function RestaurantWebsite() {
       .filter((p) => p > 0);
     return prices.length ? Math.min(...prices) : null;
   };
-  const priceLine = !pricesAreFinal
-    ? ''
+  // Hero price line pieces, so the prices can be highlighted.
+  const priceParts = !pricesAreFinal
+    ? []
     : ([
-        ['pilau', lowestPrice(/pilau/i)],
+        ['Pilau', lowestPrice(/pilau/i)],
         ['beef stew', lowestPrice(/^beef stew$/i)],
         ['nyama choma', lowestPrice(/^nyama choma$/i)],
-      ] as const)
-        .filter(([, price]) => price !== null)
-        .map(([label, price]) => `${label} from ${money(price as number, restaurant?.currency)}`)
-        .join(', ')
-        .replace(/^./, (c) => c.toUpperCase());
+      ] as Array<[string, number | null]>).filter((part): part is [string, number] => part[1] !== null);
+  const branchNames = (restaurant?.branches || []).map((b) => b.name.replace(/^.*?\s[-–]\s+/, ''));
 
   const socialLinks: Record<string, string> = (() => {
     try { return JSON.parse(websiteConfig?.settings?.socialLinks || '{}') || {}; } catch { return {}; }
@@ -279,7 +279,6 @@ export default function RestaurantWebsite() {
     websiteConfig?.featuredMenuItem ||
     items.find((item) => menuImage(item)) ||
     items[0];
-  const heroImage = menuImage(heroItem);
 
   const getBranchHours = (raw: any) => {
     if (!raw) return { mondayThursday: '11:30 AM – 10:30 PM', fridaySaturday: '11:30 AM – 11:30 PM', sunday: '10:00 AM – 09:00 PM' };
@@ -363,19 +362,20 @@ export default function RestaurantWebsite() {
   return (
     <div className="site-glass glass-backdrop relative min-h-screen text-slate-800 antialiased dark:text-gray-100 selection:bg-orange-500 selection:text-white">
       {/* ======================= NAVIGATION HEADER ======================= */}
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-ink/95">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      {/* Floating pill bar. Links show from xl (1280px) so the actions (incl. Dashboard) never get squeezed; below that the menu button opens the drawer. */}
+      <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full border border-white/10 bg-ink/80 py-2 pl-5 pr-2 shadow-[0_10px_40px_rgba(0,0,0,0.35)] backdrop-blur-md sm:pl-6">
           {/* Logo & Brand */}
           <a
             href="#home"
             onClick={(e) => scrollToSection(e, '#home')}
-            className="flex items-center gap-3 group cursor-pointer"
+            className="flex shrink-0 items-center gap-3 group cursor-pointer"
           >
             <BrandLogo variant="site" on="dark" className="h-8 sm:h-9" />
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden items-center gap-7 text-sm font-medium text-gray-200 lg:flex">
+          <nav className="hidden items-center gap-6 text-sm font-semibold text-gray-200 xl:flex">
             {[
               { label: 'Home', href: '#home' },
               { label: 'Menu', href: '#menu' },
@@ -389,7 +389,7 @@ export default function RestaurantWebsite() {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => scrollToSection(e, item.href)}
-                className="hover:text-orange-400 transition cursor-pointer"
+                className="whitespace-nowrap hover:text-orange-400 transition cursor-pointer"
               >
                 {item.label}
               </a>
@@ -397,10 +397,10 @@ export default function RestaurantWebsite() {
           </nav>
 
           {/* Header Action Controls */}
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               onClick={() => setDarkMode((v) => !v)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-white/20 hover:text-orange-400"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[theme(colors.orange.500)] text-ink transition hover:bg-orange-400"
               aria-label="Toggle theme"
             >
               {darkMode ? <Sun size={18} /> : <Moon size={18} />}
@@ -410,14 +410,14 @@ export default function RestaurantWebsite() {
             {isStaffAuth ? (
               <Link
                 to="/dashboard"
-                className="hidden md:inline-flex items-center gap-1.5 rounded-xl bg-maroon hover:bg-maroon-600 px-3.5 py-2 text-xs font-bold text-white transition"
+                className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-white/10"
               >
-                <ShieldCheck size={14} /> Dashboard
+                <ShieldCheck size={14} className="text-orange-400" /> Dashboard
               </Link>
             ) : isCustomerAuth ? (
               <Link
                 to="/account"
-                className="hidden md:inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 px-3.5 py-2 text-xs font-semibold text-white transition"
+                className="hidden md:inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 px-3 py-1.5 text-xs font-semibold text-white transition"
               >
                 <div className="h-6 w-6 rounded-full bg-orange-500 flex items-center justify-center text-[11px] font-bold text-white shadow-sm">
                   {customer?.name?.charAt(0).toUpperCase() || 'C'}
@@ -430,7 +430,7 @@ export default function RestaurantWebsite() {
             ) : (
               <button
                 onClick={() => setCustomerAuthOpen(true)}
-                className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-gray-200 hover:bg-white/10 hover:text-white transition"
+                className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-gray-200 hover:bg-white/10 hover:text-white transition"
               >
                 <User size={14} className="text-orange-400" />
                 Sign In
@@ -439,22 +439,22 @@ export default function RestaurantWebsite() {
 
             <button
               onClick={() => setReservationOpen(true)}
-              className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-orange-500/30 bg-orange-500/10 px-4 py-2 text-xs font-bold text-orange-400 hover:bg-orange-500 hover:text-white transition"
+              className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-orange-500/60 px-4 py-2.5 text-xs font-bold text-orange-400 transition hover:bg-orange-500 hover:text-ink"
             >
-              <Calendar size={14} /> Book Table
+              <Calendar size={14} /> Book a Table
             </button>
 
             <Link
               to="/order-online"
-              className="inline-flex items-center whitespace-nowrap rounded-full bg-maroon px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition hover:bg-maroon-600"
+              className="inline-flex items-center whitespace-nowrap rounded-full bg-[theme(colors.orange.500)] px-4 py-2.5 text-xs font-bold text-ink transition hover:bg-orange-400 sm:px-5 sm:text-sm"
             >
-              Order online <ArrowRight size={15} className="ml-1.5 hidden sm:inline" />
+              Order Online <ArrowRight size={15} className="ml-1.5 hidden sm:inline" />
             </Link>
 
             {/* Mobile Menu Hamburger */}
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white xl:hidden"
               aria-label="Open menu"
             >
               <MenuIcon size={20} />
@@ -465,7 +465,7 @@ export default function RestaurantWebsite() {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <DialogOverlay onClose={() => setMobileMenuOpen(false)} label="Menu" className="fixed inset-0 z-50 flex justify-end bg-black/80 lg:hidden">
+        <DialogOverlay onClose={() => setMobileMenuOpen(false)} label="Menu" className="fixed inset-0 z-50 flex justify-end bg-black/80 xl:hidden">
           <div className="w-4/5 max-w-sm h-full bg-zinc-950 border-l border-white/10 p-6 flex flex-col justify-between text-white shadow-2xl animate-in slide-in-from-right">
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-white/10">
@@ -582,96 +582,139 @@ export default function RestaurantWebsite() {
 
       <main>
         {/* ======================= HERO SECTION ======================= */}
-        <section id="home" className="relative isolate min-h-screen flex items-center justify-center overflow-hidden bg-zinc-950 pt-20">
-          {/* Dynamic Background */}
-          {heroImage ? (
-            <img
-              src={heroImage}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-            />
-          ) : (
-            <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_70%_35%,rgba(249,115,22,.25),transparent_40%),linear-gradient(135deg,#0d0d11,#1a1512)]" />
-          )}
+        <section id="home" className="relative isolate overflow-hidden bg-ink pt-24 sm:pt-28 lg:flex lg:min-h-screen lg:items-center">
+          {/* Restaurant interior, softened (small source photo) and darkened towards the text. */}
+          <img
+            src="/images/hero/interior.webp"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 -z-20 h-full w-full scale-105 object-cover blur-[2px]"
+          />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/45" />
+          <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-ink to-transparent" />
 
-          {/* Luxury Dark Layered Overlays */}
-          {/* Darken towards the text side so the headline always reads. */}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/60 to-black/25" />
-
-          <div className="mx-auto flex w-full max-w-7xl flex-col px-5 py-24 sm:px-8 lg:py-32">
-            <div className="max-w-3xl flex flex-col items-start text-left text-white">
-              <p className="mb-5 text-sm font-semibold text-orange-400">Proper Kenyan food in Nairobi</p>
-
-              <h1 className="font-serif text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.25rem]">
-                Proper Kenyan lunch.{' '}
-                <span className="text-cream/80">Ready when you walk in.</span>
+          <div className="mx-auto w-full max-w-7xl px-5 pb-12 sm:px-8 lg:pb-20">
+            <div className="relative max-w-2xl text-white xl:max-w-3xl">
+              <h1 className="font-serif text-[2.4rem] font-extrabold leading-[1.08] tracking-tight sm:text-[3.4rem] lg:text-[3rem] xl:text-[3.6rem]">
+                Proper Kenyan lunch.
+                <span className="mt-1 block text-orange-400 sm:mt-2">Ready when you walk in.</span>
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg">
-                {priceLine ? `${priceLine}. ` : ''}Order ahead, pay by M-Pesa, skip the queue.
-                {restaurant?.branches?.length ? ` ${restaurant.branches.map((b) => b.name.replace(/^.*?\s[-–]\s+/, '')).join(' · ')}.` : ''}
+                {priceParts.length > 0 && (
+                  <>
+                    {priceParts.map(([label, price], i) => (
+                      <span key={label}>
+                        {i > 0 && ', '}{label} from{' '}
+                        <span className="font-semibold text-orange-400">{money(price, restaurant?.currency)}</span>
+                      </span>
+                    ))}
+                    .{' '}
+                  </>
+                )}
+                Eat in, take away, or get it delivered across {restaurant?.city || 'Nairobi'}.
               </p>
 
+              {branchNames.length > 0 && (
+                <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-base font-bold text-white sm:text-lg">
+                  <MapPin size={22} className="text-orange-400" aria-label="Branches:" />
+                  {branchNames.map((name, i) => (
+                    <span key={name} className="flex items-center gap-3">
+                      {i > 0 && <span className="text-orange-400" aria-hidden="true">·</span>}
+                      {name}
+                    </span>
+                  ))}
+                </p>
+              )}
+
               {/* Action Buttons */}
-              <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+              <div className="mt-9 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
                 <Link
                   to="/order-online"
-                  className="inline-flex items-center justify-center rounded-full bg-maroon px-7 py-3.5 text-sm font-bold text-white transition hover:bg-maroon-600"
+                  className="inline-flex items-center justify-center rounded-full bg-[theme(colors.orange.500)] px-8 py-3.5 text-sm font-bold text-ink shadow-lg shadow-orange-500/25 transition hover:bg-orange-400"
                 >
-                  Order online <ArrowRight size={18} className="ml-2" />
+                  Order Online <ArrowRight size={18} className="ml-2" />
                 </Link>
 
                 <button
                   onClick={() => setReservationOpen(true)}
-                  className="inline-flex items-center justify-center rounded-full border border-white/30 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
+                  className="inline-flex items-center justify-center rounded-full border border-white/40 px-8 py-3.5 text-sm font-bold text-orange-400 transition hover:border-orange-400 hover:bg-white/5"
                 >
-                  <Calendar size={18} className="mr-2" /> Book a table
+                  <Calendar size={18} className="mr-2" /> Book a Table
                 </button>
 
                 <a
                   href="#menu"
                   onClick={(e) => scrollToSection(e, '#menu')}
-                  className="inline-flex items-center justify-center px-3 py-3.5 text-sm font-semibold text-gray-300 hover:text-white transition cursor-pointer"
+                  className="inline-flex items-center justify-center px-3 py-3.5 text-sm font-bold text-white transition hover:text-orange-400 cursor-pointer"
                 >
-                  See the menu
+                  See the Menu <ArrowRight size={16} className="ml-1.5" />
                 </a>
               </div>
 
-              {/* Three quiet facts on a hairline. */}
-              <dl className="mt-14 grid w-full max-w-xl grid-cols-3 gap-6 border-t border-white/15 pt-6 text-sm">
+              {/* Three promises on a hairline. */}
+              <ul className="mt-12 grid w-full max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-6 text-center text-xs text-gray-200 sm:text-sm">
                 {[
-                  ['Order ahead', 'Skip the queue'],
-                  ['Pay by M-Pesa', 'No cash needed'],
-                  [`${restaurant?.branches?.length || 1} ${(restaurant?.branches?.length || 1) === 1 ? 'branch' : 'branches'}`, restaurant?.city || 'Nairobi'],
-                ].map(([title, sub]) => (
-                  <div key={title}>
-                    <dt className="font-bold text-white">{title}</dt>
-                    <dd className="mt-0.5 text-gray-400">{sub}</dd>
-                  </div>
+                  { icon: Clock3, text: 'Ready in about 20 minutes' },
+                  { icon: Bike, text: 'Delivery or pickup' },
+                  { icon: Leaf, text: 'Made fresh daily' },
+                ].map(({ icon: Icon, text }) => (
+                  <li key={text} className="flex flex-col items-center gap-2">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-orange-500/40 bg-orange-500/10 text-orange-400">
+                      <Icon size={24} aria-hidden="true" />
+                    </span>
+                    <span className="max-w-[9rem] leading-snug">{text}</span>
+                  </li>
                 ))}
-              </dl>
+              </ul>
+
+              {/* Hand-drawn style arrow from the bowl to the promises (wide screens only, decorative). */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 220 260"
+                className="pointer-events-none absolute -right-44 bottom-2 hidden h-60 w-52 text-orange-400/80 xl:block"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              >
+                <path d="M205 8 C 120 40, 105 140, 170 180 S 150 252, 22 236" />
+                <path d="M38 226 L20 236 L38 246" />
+              </svg>
             </div>
           </div>
 
-          {/* Featured dish card */}
-          {heroItem && (
-            <div className="absolute bottom-10 right-8 hidden w-80 lg:block">
-              <div className="rounded-2xl border border-white/10 bg-ink/90 p-5 text-white">
-                <div className="text-xs font-semibold text-orange-400">Featured dish</div>
-                <div className="mt-2 text-lg font-serif font-bold truncate">{heroItem.name}</div>
-                <div className="mt-1 text-sm font-semibold text-orange-300">
-                  {money(heroItem.sellingPrice, restaurant?.currency)}
+          {/* Bowl held from the right edge: the arm must touch the screen edge, so it is pinned to the section's right side. */}
+          <div className="relative -mt-4 pb-8 lg:static lg:m-0 lg:p-0">
+            <div aria-hidden="true" className="absolute right-[10%] top-1/3 -z-10 h-2/3 w-2/3 rounded-full bg-orange-500/25 blur-3xl lg:right-[12%] lg:top-[22%] lg:h-[50%] lg:w-[34%]" />
+            <img
+              src="/images/hero/bowl.webp"
+              alt="Pilau topped with grilled chicken, served in a black bowl"
+              width={630}
+              height={900}
+              fetchPriority="high"
+              className="ml-auto block w-[82%] max-w-[420px] drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)] sm:w-[60%] lg:absolute lg:right-0 lg:top-1/2 lg:w-[36vw] xl:w-[40vw] lg:max-w-[640px] lg:-translate-y-[48%]"
+            />
+
+            {/* Featured dish card */}
+            {heroItem && (
+              <div className="mx-5 -mt-10 max-w-sm sm:mx-8 sm:ml-auto lg:absolute lg:bottom-24 lg:right-8 lg:m-0 lg:w-72">
+                <div className="rounded-2xl border border-white/10 bg-ink/85 p-5 text-white shadow-2xl backdrop-blur-md">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-gray-300">Featured dish</div>
+                  <div className="mt-1.5 truncate font-serif text-xl font-bold text-orange-400">{heroItem.name}</div>
+                  <div className="mt-1 text-sm font-semibold text-gray-200">
+                    {money(heroItem.sellingPrice, restaurant?.currency)}
+                  </div>
+                  <Link
+                    to={`/order-online?addItem=${heroItem.id}`}
+                    className="mt-3 inline-flex items-center text-sm font-bold text-orange-400 transition hover:text-orange-300"
+                  >
+                    Order this dish <ArrowRight size={16} className="ml-1.5" />
+                  </Link>
                 </div>
-                <Link
-                  to={`/order-online?addItem=${heroItem.id}`}
-                  className="mt-3 inline-flex items-center text-xs font-bold text-white hover:text-orange-400 transition"
-                >
-                  Order this dish →
-                </Link>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </section>
 
         {/* ======================= FULL MENU SECTION ======================= */}
